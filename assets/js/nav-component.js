@@ -8,12 +8,19 @@
  */
 
 (function () {
-    const APP_VERSION = '2026.07.23.02';
+    const APP_VERSION = '2026.12.06.02';
     const savedVersion = localStorage.getItem('ai4stem_version');
 
     if (savedVersion !== APP_VERSION) {
+        const preserveKeys = ['junior_ai_project_data', 'junior_ai_missions_completed', 'ai4stem_sites_checklist'];
+        const preserved = {};
+        preserveKeys.forEach(k => {
+            const val = localStorage.getItem(k);
+            if (val !== null) preserved[k] = val;
+        });
         localStorage.clear();
         sessionStorage.clear();
+        Object.entries(preserved).forEach(([k, v]) => localStorage.setItem(k, v));
         localStorage.setItem('ai4stem_version', APP_VERSION);
         console.log(`%c [AI4STEM] Updated to v${APP_VERSION}. Cache cleared.`, 'background: #4f46e5; color: white; padding: 2px 5px; border-radius: 3px;');
     }
@@ -71,11 +78,19 @@ document.addEventListener('DOMContentLoaded', () => {
                     <button class="px-5 py-2 text-sm font-semibold ${textBase} ${textHover} rounded-full transition-all flex items-center gap-1">
                         Kuasai AI <i data-lucide="chevron-down" class="w-3.5 h-3.5 transition-transform group-hover:rotate-180"></i>
                     </button>
-                    <div class="absolute top-full left-0 mt-2 w-48 bg-slate-900 border-slate-800 rounded-2xl shadow-xl border opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-50 p-2 transform origin-top scale-95 group-hover:scale-100">
+                    <div class="absolute top-full left-0 mt-2 w-60 bg-slate-900 border-slate-800 rounded-2xl shadow-xl border opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-50 p-2 transform origin-top scale-95 group-hover:scale-100">
                         <a href="generatif_ai.html" class="block px-4 py-2.5 text-sm ${activeClass('generatif_ai.html')} rounded-xl transition-colors">Generatif</a>
                         <a href="visual_ai.html" class="block px-4 py-2.5 text-sm ${activeClass('visual_ai.html')} rounded-xl transition-colors">Visual</a>
                         <a href="gamifikasi_ai.html" class="block px-4 py-2.5 text-sm ${activeClass('gamifikasi_ai.html')} rounded-xl transition-colors">Gamifikasi</a>
                         <a href="video_ai.html" class="block px-4 py-2.5 text-sm ${activeClass('video_ai.html')} rounded-xl transition-colors">Video</a>
+                        <a href="bina_opr.html" class="block px-4 py-2.5 text-sm ${activeClass('bina_opr.html')} rounded-xl transition-colors flex items-center justify-between">
+                            Bina OPR
+                            <span class="text-[10px] bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded-full border border-emerald-500/30">Baru</span>
+                        </a>
+                        <a href="bina_kertas_kerja.html" class="block px-4 py-2.5 text-sm ${activeClass('bina_kertas_kerja.html')} rounded-xl transition-colors flex items-center justify-between">
+                            Bina Kertas Kerja
+                            <span class="text-[10px] bg-cyan-500/20 text-cyan-300 px-2 py-0.5 rounded-full border border-cyan-500/30">Baru</span>
+                        </a>
                     </div>
                 </div>
 
@@ -134,6 +149,14 @@ document.addEventListener('DOMContentLoaded', () => {
                         <a href="visual_ai.html" class="mobile-nav-link block px-4 py-2.5 text-sm ${activeClass('visual_ai.html')} rounded-xl transition-colors">Visual</a>
                         <a href="gamifikasi_ai.html" class="mobile-nav-link block px-4 py-2.5 text-sm ${activeClass('gamifikasi_ai.html')} rounded-xl transition-colors">Gamifikasi</a>
                         <a href="video_ai.html" class="mobile-nav-link block px-4 py-2.5 text-sm ${activeClass('video_ai.html')} rounded-xl transition-colors">Video</a>
+                        <a href="bina_opr.html" class="mobile-nav-link block px-4 py-2.5 text-sm ${activeClass('bina_opr.html')} rounded-xl transition-colors flex items-center justify-between">
+                            Bina OPR
+                            <span class="text-[10px] bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded-full border border-emerald-500/30">Baru</span>
+                        </a>
+                        <a href="bina_kertas_kerja.html" class="mobile-nav-link block px-4 py-2.5 text-sm ${activeClass('bina_kertas_kerja.html')} rounded-xl transition-colors flex items-center justify-between">
+                            Bina Kertas Kerja
+                            <span class="text-[10px] bg-cyan-500/20 text-cyan-300 px-2 py-0.5 rounded-full border border-cyan-500/30">Baru</span>
+                        </a>
                     </div>
                 </div>
 

@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+<html lang="ms" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Modul Bina OPR (One Page Report) AI — hasilkan poster laporan bergambar program sekolah format A4 menegak dengan Bahasa Melayu Formal (DBP) menggunakan Google Gemini.">
+    <title>Modul Bina OPR: One Page Report AI | AI4STEM</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Exo & Roboto Mono (Tech Mode) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Exo:wght@300;400;500;600;700;800&family=Roboto+Mono:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    container: {
+                        center: true,
+                        padding: '1.5rem',
+                        screens: {
+                            '2xl': '1440px',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Roboto Mono"', 'monospace'],
+                        display: ['"Exo"', 'sans-serif'],
+                        mono: ['"Roboto Mono"', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            50: 'rgba(16, 185, 129, 0.1)',
+                            100: 'rgba(16, 185, 129, 0.2)',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                        },
+                        accent: {
+                            50: 'rgba(6, 182, 212, 0.1)',
+                            500: '#06b6d4',
+                            600: '#0891b2',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .glass-card {
+            background: rgba(13, 20, 35, 0.72);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .opr-input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            border-radius: 0.875rem;
+            background-color: rgba(2, 6, 23, 0.85);
+            color: #f8fafc;
+            font-size: 0.8125rem;
+            transition: all 0.25s ease;
+        }
+
+        .opr-input:focus {
+            outline: none;
+            border-color: #10b981;
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+        }
+
+        .opr-label {
+            display: block;
+            margin-bottom: 0.4rem;
+            font-weight: 700;
+            color: #cbd5e1;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+    </style>
+</head>
+
+<body class="antialiased selection:bg-emerald-500/30 selection:text-emerald-400 bg-slate-950 text-slate-100 overflow-x-hidden">
+
+    <!-- Navigation (Modular) -->
+    <div id="navbar-placeholder" data-theme="dark" data-accent="brand"></div>
+    <script src="assets/js/nav-component.js"></script>
+
+    <main class="pt-20 overflow-hidden">
+
+        <!-- ═══════════════════════════════════════ -->
+        <!-- Hero Section -->
+        <!-- ═══════════════════════════════════════ -->
+        <header class="relative pt-24 pb-20 lg:pt-32 lg:pb-24 overflow-hidden bg-slate-950 bg-grid-tech">
+            <div class="absolute top-0 right-0 w-[600px] h-[600px] bg-gradient-to-b from-emerald-500/15 via-cyan-500/5 to-transparent rounded-full blur-3xl -z-10 opacity-70 translate-x-1/4 -translate-y-1/4"></div>
+            <div class="absolute bottom-0 left-0 w-[500px] h-[500px] bg-gradient-to-tr from-amber-500/10 via-cyan-500/5 to-transparent rounded-full blur-3xl -z-10 opacity-50 -translate-x-1/4 translate-y-1/4"></div>
+
+            <div class="container mx-auto px-6 relative z-10">
+                <div class="max-w-4xl mx-auto text-center" data-aos="fade-up">
+                    <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-900/80 border border-emerald-500/30 shadow-md mb-6 glow-border-green">
+                        <span class="flex h-2 w-2 relative">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                        </span>
+                        <span class="text-xs font-bold text-emerald-400 uppercase tracking-widest">Kuasai AI &bull; Dokumentasi Sekolah</span>
+                    </span>
+
+                    <h1 class="font-display text-4xl md:text-6xl lg:text-7xl font-extrabold text-white leading-[1.12] mb-6 tracking-tight">
+                        Modul Bina OPR: <br>
+                        <span id="typewriter-opr" class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-cyan-400 to-amber-300 glow-text-cyan"></span><span class="type-cursor text-emerald-400">|</span>
+                    </h1>
+
+                    <p class="text-base md:text-xl text-slate-300 max-w-3xl mx-auto mb-10 leading-relaxed font-sans">
+                        Tukarkan maklumat ringkas program, logo sekolah dan gambar aktiviti kepada poster <span class="text-emerald-400 font-bold">One Page Report (OPR) A4 Menegak</span> bertaraf profesional menggunakan Master Prompt AI &mdash; lengkap dalam Bahasa Melayu Formal (DBP).
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row justify-center items-center gap-4 mb-12">
+                        <a href="#contoh-utama"
+                            class="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950 font-extrabold rounded-2xl hover:opacity-90 transition shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-2 border border-emerald-400/30 cursor-pointer">
+                            <i data-lucide="file-text" class="w-5 h-5"></i> Contoh Master Prompt &amp; Hasil
+                        </a>
+                        <a href="#penjana-opr"
+                            class="w-full sm:w-auto px-8 py-4 bg-slate-900/90 text-emerald-400 border border-emerald-500/30 rounded-2xl font-bold hover:bg-slate-800 transition shadow-md flex items-center justify-center gap-2 cursor-pointer">
+                            <i data-lucide="sliders-horizontal" class="w-5 h-5"></i> Bina Prompt Custom
+                        </a>
+                        <a href="#koleksi-prompt"
+                            class="w-full sm:w-auto px-6 py-4 bg-slate-900/60 text-slate-200 border border-slate-800 rounded-2xl font-semibold hover:text-cyan-400 hover:border-cyan-500/40 transition flex items-center justify-center gap-2 cursor-pointer">
+                            <i data-lucide="layout-grid" class="w-4 h-4"></i> Koleksi Prompt
+                        </a>
+                    </div>
+
+                    <!-- Highlight Specs -->
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl mx-auto" data-aos="fade-up" data-aos-delay="150">
+                        <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-4">
+                            <i data-lucide="file-badge" class="w-5 h-5 text-emerald-400 mx-auto mb-2"></i>
+                            <div class="text-sm font-bold text-white font-display">A4 Menegak</div>
+                            <div class="text-[11px] text-slate-400">Sedia Cetak &amp; Fail</div>
+                        </div>
+                        <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-4">
+                            <i data-lucide="book-check" class="w-5 h-5 text-cyan-400 mx-auto mb-2"></i>
+                            <div class="text-sm font-bold text-white font-display">Bahasa DBP</div>
+                            <div class="text-[11px] text-slate-400">Laras Rasmi KPM</div>
+                        </div>
+                        <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-4">
+                            <i data-lucide="images" class="w-5 h-5 text-amber-400 mx-auto mb-2"></i>
+                            <div class="text-sm font-bold text-white font-display">Logo &amp; Foto Asli</div>
+                            <div class="text-[11px] text-slate-400">Muat Naik Terus</div>
+                        </div>
+                        <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-4">
+                            <i data-lucide="sparkles" class="w-5 h-5 text-purple-400 mx-auto mb-2"></i>
+                            <div class="text-sm font-bold text-white font-display">Auto Objektif</div>
+                            <div class="text-[11px] text-slate-400">Jana 4 Objektif Tepat</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- ═══════════════════════════════════════ -->
+        <!-- Alur Kerja 4 Langkah -->
+        <!-- ═══════════════════════════════════════ -->
+        <section class="py-20 bg-slate-950 border-t border-slate-900">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-14" data-aos="fade-up">
+                    <span class="text-cyan-400 font-bold tracking-widest text-xs uppercase bg-cyan-500/10 border border-cyan-500/20 px-3 py-1 rounded-full">Alur Kerja Pantas</span>
+                    <h2 class="text-3xl md:text-4xl font-bold text-white mt-4 font-display">4 Langkah Hasilkan OPR Dengan AI</h2>
+                    <p class="text-slate-400 mt-3 max-w-2xl mx-auto text-sm md:text-base">Ikuti aliran kerja ini menggunakan Google Gemini (Nano Banana) untuk menghasilkan OPR berkualiti tinggi tanpa perisian reka grafik yang rumit.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="glass-card rounded-[2rem] p-7 border border-slate-800/80 relative" data-aos="fade-up">
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+                                <i data-lucide="upload-cloud" class="w-6 h-6"></i>
+                            </div>
+                            <span class="text-xs font-bold text-emerald-400 bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/20">Langkah 1</span>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-white mb-2">Sediakan Logo &amp; Gambar</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">Pilih 2 hingga 4 keping gambar aktiviti yang jelas serta fail logo sekolah anda untuk dimuat naik bersama prompt.</p>
+                    </div>
+
+                    <div class="glass-card rounded-[2rem] p-7 border border-slate-800/80 relative" data-aos="fade-up" data-aos-delay="100">
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-12 h-12 rounded-2xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
+                                <i data-lucide="clipboard-list" class="w-6 h-6"></i>
+                            </div>
+                            <span class="text-xs font-bold text-cyan-400 bg-cyan-500/10 px-3 py-1 rounded-full border border-cyan-500/20">Langkah 2</span>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-white mb-2">Isi Master Prompt</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">Salin templat Master Prompt atau gunakan Penjana Prompt di bawah bagi melengkapkan butiran tarikh, aktiviti dan warna tema.</p>
+                    </div>
+
+                    <div class="glass-card rounded-[2rem] p-7 border border-slate-800/80 relative" data-aos="fade-up" data-aos-delay="200">
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400">
+                                <i data-lucide="wand-sparkles" class="w-6 h-6"></i>
+                            </div>
+                            <span class="text-xs font-bold text-amber-400 bg-amber-500/10 px-3 py-1 rounded-full border border-amber-500/20">Langkah 3</span>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-white mb-2">Jana di Google Gemini</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">Muat naik gambar dan logo ke dalam ruang sembang Gemini (Create Image / Nano Banana), tampal Master Prompt dan tekan hantar.</p>
+                    </div>
+
+                    <div class="glass-card rounded-[2rem] p-7 border border-slate-800/80 relative" data-aos="fade-up" data-aos-delay="300">
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-12 h-12 rounded-2xl bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-purple-400">
+                                <i data-lucide="check-circle-2" class="w-6 h-6"></i>
+                            </div>
+                            <span class="text-xs font-bold text-purple-400 bg-purple-500/10 px-3 py-1 rounded-full border border-purple-500/20">Langkah 4</span>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-white mb-2">Semak Ejaan &amp; Eksport</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">Semak ejaan Bahasa Melayu DBP dan fakta program. Minta Gemini sunting teks kecil secara perbualan jika ada pembetulan.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════ -->
+        <!-- Contoh Utama: Master Prompt & Contoh Hasil -->
+        <!-- ═══════════════════════════════════════ -->
+        <section id="contoh-utama" class="py-24 bg-slate-950 border-t border-slate-900">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16" data-aos="fade-up">
+                    <span class="text-emerald-400 font-bold tracking-widest text-xs uppercase bg-emerald-500/10 border border-emerald-500/20 px-3 py-1 rounded-full">Showcase Utama</span>
+                    <h2 class="text-3xl md:text-5xl font-bold text-white mt-4 font-display">Contoh Master Prompt &amp; Contoh Hasil</h2>
+                    <p class="text-slate-400 mt-4 max-w-2xl mx-auto text-sm md:text-base leading-relaxed">
+                        Lihat bagaimana struktur Master Prompt berlabel ini menghasilkan satu poster One Page Report (OPR) yang kemas, lengkap dan sedia didokumentasikan.
+                    </p>
+                </div>
+
+                <div class="grid lg:grid-cols-12 gap-10 items-start">
+                    <!-- Kolum Kiri: Master Prompt -->
+                    <div class="lg:col-span-7 space-y-6" data-aos="fade-right">
+                        <div class="glass-card rounded-[2.5rem] p-6 md:p-8 border border-emerald-500/30 bg-gradient-to-br from-slate-950 via-slate-900 to-emerald-950/20 shadow-xl">
+                            <div class="flex flex-wrap items-center justify-between gap-4 mb-6 pb-4 border-b border-slate-800">
+                                <div class="flex items-center gap-3">
+                                    <span class="p-2.5 bg-emerald-500/20 text-emerald-400 rounded-xl border border-emerald-500/30">
+                                        <i data-lucide="terminal" class="w-5 h-5"></i>
+                                    </span>
+                                    <div>
+                                        <span class="text-[10px] font-bold text-emerald-400 uppercase tracking-widest">Contoh Master Prompt</span>
+                                        <h3 class="text-lg md:text-xl font-bold text-white font-display">OPR Sukan Tahunan Sekolah (SMK Seri Damai)</h3>
+                                    </div>
+                                </div>
+                                <div class="flex flex-wrap gap-2">
+                                    <button onclick="loadPresetToBuilder('sukan')"
+                                        class="px-4 py-2.5 bg-slate-900 text-cyan-400 border border-cyan-500/30 rounded-xl font-bold text-xs hover:bg-cyan-500/10 transition flex items-center gap-1.5 cursor-pointer">
+                                        <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i> Ubah di Penjana
+                                    </button>
+                                    <button onclick="copyTextWithFeedback(document.getElementById('main-master-prompt').innerText, this)"
+                                        class="px-5 py-2.5 bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950 rounded-xl font-extrabold text-xs hover:opacity-90 transition shadow-lg flex items-center gap-2 border border-emerald-400/20 cursor-pointer">
+                                        <i data-lucide="copy" class="w-4 h-4"></i> Salin Master Prompt
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="bg-slate-950 rounded-2xl p-5 md:p-6 border border-slate-800 font-mono text-xs md:text-sm text-slate-200 leading-relaxed overflow-x-auto shadow-inner">
+                                <pre id="main-master-prompt" class="whitespace-pre-wrap font-mono text-emerald-300/95">[NAMA SEKOLAH] = SMK SERI DAMAI
+[NAMA PROGRAM] = SUKAN TAHUNAN SEKOLAH
+[TARIKH] = 1 NOVEMBER 2026
+[MASA] = 8.00 PAGI – 5.00 PETANG
+[TEMPAT] = PADANG SEKOLAH
+[PENGANJUR] = UNIT KOKURIKULUM
+[KATEGORI] = KOKURIKULUM
+
+[OBJEKTIF]
+jana 4 objektif yg sesuai
+
+[AKTIVITI / PELAKSANAAN]
+1. Majlis perasmian sukan tahunan.
+2. Acara olahraga dan sukaneka.
+3. Pertandingan antara rumah sukan.
+4. Penyampaian hadiah dan majlis penutup.
+
+[IMPAK]
+Meningkatkan penglibatan murid dalam aktiviti sukan serta membentuk disiplin, kerjasama dan semangat kesukanan.
+
+[JUMLAH GAMBAR] = 3
+
+[LOGO SEKOLAH] = SEDIAKAN RUANG LOGO
+
+[WARNA TEMA] = SPORTY
+
+[FORMAT] = A4 MENEGAK
+
+[BAHASA] = BAHASA MELAYU FORMAL (DBP)
+
+guna gambar dan logo yang di berikan</pre>
+                            </div>
+
+                            <!-- Bedah Anatomi Ringkas -->
+                            <div class="grid sm:grid-cols-3 gap-3 mt-6">
+                                <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-3.5">
+                                    <div class="text-[11px] font-bold text-cyan-400 mb-1 flex items-center gap-1.5">
+                                        <i data-lucide="target" class="w-3.5 h-3.5"></i> Auto Objektif
+                                    </div>
+                                    <p class="text-[11px] text-slate-400 leading-relaxed">Arahan <code class="text-emerald-400">jana 4 objektif yg sesuai</code> membolehkan AI merumus 4 objektif tepat tanpa perlu menaip panjang.</p>
+                                </div>
+                                <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-3.5">
+                                    <div class="text-[11px] font-bold text-amber-400 mb-1 flex items-center gap-1.5">
+                                        <i data-lucide="palette" class="w-3.5 h-3.5"></i> Tema &amp; Format
+                                    </div>
+                                    <p class="text-[11px] text-slate-400 leading-relaxed">Tag <code class="text-emerald-400">[WARNA TEMA]</code> dan <code class="text-emerald-400">[FORMAT] = A4 MENEGAK</code> mengawal palet grafik serta nisbah poster.</p>
+                                </div>
+                                <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-3.5">
+                                    <div class="text-[11px] font-bold text-emerald-400 mb-1 flex items-center gap-1.5">
+                                        <i data-lucide="image-plus" class="w-3.5 h-3.5"></i> Foto &amp; Logo Asli
+                                    </div>
+                                    <p class="text-[11px] text-slate-400 leading-relaxed">Baris akhir memastikan AI menyusun foto program sebenar dan lencana sekolah yang dimuat naik.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kolum Kanan: Contoh Hasil -->
+                    <div class="lg:col-span-5" data-aos="fade-left">
+                        <div class="glass-card rounded-[2.5rem] p-6 border border-cyan-500/30 shadow-xl">
+                            <div class="flex items-center justify-between mb-4">
+                                <div>
+                                    <span class="text-[10px] font-bold text-cyan-400 uppercase tracking-widest">Contoh Hasil Sebenar</span>
+                                    <h3 class="text-lg font-bold text-white font-display">Poster OPR A4 Menegak</h3>
+                                </div>
+                                <button onclick="openImageModal('assets/img/opr_sukan_tahunan.jpg', 'Contoh Hasil OPR: Sukan Tahunan Sekolah (SMK Seri Damai)')"
+                                    class="px-3.5 py-2 rounded-xl bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 hover:bg-cyan-500 hover:text-slate-950 transition text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+                                    <i data-lucide="zoom-in" class="w-3.5 h-3.5"></i> Zoom HD
+                                </button>
+                            </div>
+
+                            <div class="relative rounded-2xl overflow-hidden border border-slate-800 bg-slate-900 group cursor-pointer shadow-2xl"
+                                onclick="openImageModal('assets/img/opr_sukan_tahunan.jpg', 'Contoh Hasil OPR: Sukan Tahunan Sekolah (SMK Seri Damai)')">
+                                <img src="assets/img/opr_sukan_tahunan.jpg"
+                                    alt="Contoh Hasil OPR Sukan Tahunan SMK Seri Damai"
+                                    class="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-[1.02]">
+                                <div class="absolute inset-0 bg-slate-950/45 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                    <span class="bg-slate-900/95 text-cyan-400 text-xs font-bold px-4 py-2.5 rounded-full border border-cyan-500/40 flex items-center gap-2 shadow-xl">
+                                        <i data-lucide="maximize-2" class="w-4 h-4"></i> Klik Untuk Paparan Penuh A4
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="mt-4 p-4 rounded-2xl bg-slate-900/70 border border-slate-800 text-xs text-slate-300 space-y-1.5">
+                                <div class="font-bold text-white flex items-center gap-2">
+                                    <i data-lucide="sparkles" class="w-4 h-4 text-amber-400"></i> Elemen Yang Berjaya Dijana:
+                                </div>
+                                <p class="text-slate-400 leading-relaxed">
+                                    Logo sekolah di penjuru atas, 5 ikon metadata program, 4 objektif automatik dalam Bahasa Melayu formal, 4 senarai aktiviti, kolaj 3 gambar program serta kotak impak bertema Sporty.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════ -->
+        <!-- Penjana Master Prompt OPR Interaktif -->
+        <!-- ═══════════════════════════════════════ -->
+        <section id="penjana-opr" class="py-24 bg-slate-950 border-t border-slate-900">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-14" data-aos="fade-up">
+                    <span class="text-amber-400 font-bold tracking-widest text-xs uppercase bg-amber-500/10 border border-amber-500/20 px-3 py-1 rounded-full">Alat Interaktif Guru</span>
+                    <h2 class="text-3xl md:text-5xl font-bold text-white mt-4 font-display">Penjana Master Prompt OPR Custom</h2>
+                    <p class="text-slate-400 mt-3 max-w-2xl mx-auto text-sm md:text-base">
+                        Isi maklumat program sekolah anda di sebelah kiri untuk menghasilkan Master Prompt OPR yang lengkap dan sedia ditampal ke Google Gemini.
+                    </p>
+                </div>
+
+                <div class="grid lg:grid-cols-12 gap-8 items-start">
+                    <!-- Borang Input -->
+                    <div class="lg:col-span-7 glass-card rounded-[2.5rem] p-6 md:p-8 border border-slate-800/90" data-aos="fade-right">
+                        <form id="opr-builder-form" class="space-y-5" oninput="generateCustomOprPrompt()">
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="opr-sekolah" class="opr-label">Nama Sekolah</label>
+                                    <input id="opr-sekolah" type="text" class="opr-input" value="SMK SERI DAMAI" placeholder="cth: SK TAMAN PERMATA">
+                                </div>
+                                <div>
+                                    <label for="opr-program" class="opr-label">Nama Program</label>
+                                    <input id="opr-program" type="text" class="opr-input" value="SUKAN TAHUNAN SEKOLAH" placeholder="cth: HARI SUKAN NEGARA">
+                                </div>
+                            </div>
+
+                            <div class="grid sm:grid-cols-3 gap-4">
+                                <div>
+                                    <label for="opr-tarikh" class="opr-label">Tarikh</label>
+                                    <input id="opr-tarikh" type="text" class="opr-input" value="1 NOVEMBER 2026" placeholder="cth: 15 OGOS 2026">
+                                </div>
+                                <div>
+                                    <label for="opr-masa" class="opr-label">Masa</label>
+                                    <input id="opr-masa" type="text" class="opr-input" value="8.00 PAGI – 5.00 PETANG" placeholder="cth: 8.00 PG - 1.00 PTG">
+                                </div>
+                                <div>
+                                    <label for="opr-tempat" class="opr-label">Tempat</label>
+                                    <input id="opr-tempat" type="text" class="opr-input" value="PADANG SEKOLAH" placeholder="cth: DEWAN BESTARI">
+                                </div>
+                            </div>
+
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="opr-penganjur" class="opr-label">Penganjur</label>
+                                    <input id="opr-penganjur" type="text" class="opr-input" value="UNIT KOKURIKULUM" placeholder="cth: PANITIA SAINS & STEM">
+                                </div>
+                                <div>
+                                    <label for="opr-kategori" class="opr-label">Kategori</label>
+                                    <input id="opr-kategori" type="text" list="kategori-list" class="opr-input" value="KOKURIKULUM" placeholder="Pilih atau taip kategori">
+                                    <datalist id="kategori-list">
+                                        <option value="KOKURIKULUM">
+                                        <option value="KURIKULUM / STEM">
+                                        <option value="HAL EHWAL MURID (HEM)">
+                                        <option value="LATIHAN DALAM PERKHIDMATAN (LADAP)">
+                                        <option value="PATRIOTIK / KENEGARAAN">
+                                        <option value="PIBG & KOMUNITI">
+                                    </datalist>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                                    <label for="opr-objektif" class="opr-label mb-0">Objektif Program</label>
+                                    <label class="inline-flex items-center gap-2 text-xs text-emerald-400 font-semibold cursor-pointer">
+                                        <input id="opr-auto-objektif" type="checkbox" checked onchange="toggleAutoObjektif()" class="accent-emerald-500 w-4 h-4 rounded cursor-pointer">
+                                        Auto jana 4 objektif oleh AI
+                                    </label>
+                                </div>
+                                <textarea id="opr-objektif" rows="3" class="opr-input" disabled>jana 4 objektif yg sesuai</textarea>
+                            </div>
+
+                            <div>
+                                <label for="opr-aktiviti" class="opr-label">Aktiviti / Pelaksanaan (1 baris setiap perkara)</label>
+                                <textarea id="opr-aktiviti" rows="4" class="opr-input">1. Majlis perasmian sukan tahunan.
+2. Acara olahraga dan sukaneka.
+3. Pertandingan antara rumah sukan.
+4. Penyampaian hadiah dan majlis penutup.</textarea>
+                            </div>
+
+                            <div>
+                                <label for="opr-impak" class="opr-label">Impak Program</label>
+                                <textarea id="opr-impak" rows="2" class="opr-input">Meningkatkan penglibatan murid dalam aktiviti sukan serta membentuk disiplin, kerjasama dan semangat kesukanan.</textarea>
+                            </div>
+
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                                <div>
+                                    <label for="opr-gambar" class="opr-label">Jumlah Gambar</label>
+                                    <select id="opr-gambar" class="opr-input cursor-pointer" onchange="generateCustomOprPrompt()">
+                                        <option value="2">2 Gambar</option>
+                                        <option value="3" selected>3 Gambar</option>
+                                        <option value="4">4 Gambar</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="opr-logo" class="opr-label">Logo Sekolah</label>
+                                    <select id="opr-logo" class="opr-input cursor-pointer" onchange="generateCustomOprPrompt()">
+                                        <option value="SEDIAKAN RUANG LOGO" selected>Sediakan Ruang Logo</option>
+                                        <option value="GUNA LOGO YANG DIMUAT NAIK">Guna Logo Dimuat Naik</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="opr-format" class="opr-label">Format</label>
+                                    <select id="opr-format" class="opr-input cursor-pointer" onchange="generateCustomOprPrompt()">
+                                        <option value="A4 MENEGAK" selected>A4 Menegak</option>
+                                        <option value="A4 MELINTANG">A4 Melintang</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="opr-bahasa" class="opr-label">Bahasa</label>
+                                    <select id="opr-bahasa" class="opr-input cursor-pointer" onchange="generateCustomOprPrompt()">
+                                        <option value="BAHASA MELAYU FORMAL (DBP)" selected>BM Formal (DBP)</option>
+                                        <option value="BAHASA INGGERIS FORMAL">BI Formal</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="grid sm:grid-cols-2 gap-4 items-end">
+                                <div>
+                                    <label for="opr-tema" class="opr-label">Warna / Gaya Tema</label>
+                                    <input id="opr-tema" type="text" list="tema-list" class="opr-input" value="SPORTY" placeholder="cth: FUTURISTIK STEM / KORPORAT BIRU EMAS">
+                                    <datalist id="tema-list">
+                                        <option value="SPORTY">
+                                        <option value="FUTURISTIK STEM (SIAN, BIRU NEON &amp; PUTIH)">
+                                        <option value="ELEGAN KORPORAT (BIRU DIRAJA, EMAS &amp; KRIM)">
+                                        <option value="KEMBARA ALAM (HIJAU ZAMRUD, KHAKI &amp; OREN)">
+                                        <option value="ECO HIJAU LESTARI (HIJAU DAUN, PUTIH &amp; BIRU LANGIT)">
+                                        <option value="PATRIOTIK MALAYSIA (MERAH, BIRU TUA, KUNING &amp; PUTIH)">
+                                        <option value="MINIMALIS MODEN PROFESIONAL (UNGU KORPORAT, BIRU &amp; KELABU)">
+                                    </datalist>
+                                </div>
+                                <div class="pb-2">
+                                    <label class="inline-flex items-center gap-2 text-xs text-slate-300 font-medium cursor-pointer">
+                                        <input id="opr-guna-aset" type="checkbox" checked onchange="generateCustomOprPrompt()" class="accent-emerald-500 w-4 h-4 rounded cursor-pointer">
+                                        Sertakan arahan <code class="text-emerald-400">guna gambar dan logo yang di berikan</code>
+                                    </label>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Output Prompt Box -->
+                    <div class="lg:col-span-5 lg:sticky lg:top-24" data-aos="fade-left">
+                        <div class="glass-card rounded-[2.5rem] p-6 md:p-8 border border-cyan-500/30 bg-gradient-to-br from-slate-950 via-slate-900 to-cyan-950/20 shadow-xl">
+                            <div class="flex items-center justify-between gap-3 mb-4 pb-4 border-b border-slate-800">
+                                <div class="flex items-center gap-2.5">
+                                    <span class="w-9 h-9 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
+                                        <i data-lucide="sparkles" class="w-4 h-4"></i>
+                                    </span>
+                                    <div>
+                                        <div class="text-[10px] font-bold text-cyan-400 uppercase tracking-widest">Output Siap Guna</div>
+                                        <h3 class="text-base font-bold text-white font-display">Master Prompt OPR Anda</h3>
+                                    </div>
+                                </div>
+                                <button type="button" onclick="resetOprBuilder()"
+                                    class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-400 hover:text-white text-xs font-semibold transition cursor-pointer flex items-center gap-1">
+                                    <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Reset
+                                </button>
+                            </div>
+
+                            <div class="bg-slate-950 rounded-2xl p-4 border border-slate-800 font-mono text-xs text-emerald-300 leading-relaxed max-h-[430px] overflow-y-auto shadow-inner mb-5">
+                                <pre id="custom-opr-output" class="whitespace-pre-wrap font-mono"></pre>
+                            </div>
+
+                            <div class="flex flex-col sm:flex-row gap-3">
+                                <button type="button" onclick="copyTextWithFeedback(document.getElementById('custom-opr-output').innerText, this)"
+                                    class="flex-1 py-3.5 px-5 bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950 font-extrabold text-xs rounded-xl hover:opacity-90 transition shadow-lg flex items-center justify-center gap-2 cursor-pointer">
+                                    <i data-lucide="copy" class="w-4 h-4"></i> Salin Master Prompt
+                                </button>
+                                <a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer"
+                                    class="py-3.5 px-5 bg-slate-900 border border-slate-700 text-white hover:border-cyan-400 hover:text-cyan-400 font-bold text-xs rounded-xl transition flex items-center justify-center gap-2 cursor-pointer">
+                                    Buka Gemini <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════ -->
+        <!-- Koleksi Master Prompt OPR Menarik -->
+        <!-- ═══════════════════════════════════════ -->
+        <section id="koleksi-prompt" class="py-24 bg-slate-950 border-t border-slate-900">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12" data-aos="fade-up">
+                    <span class="text-purple-400 font-bold tracking-widest text-xs uppercase bg-purple-500/10 border border-purple-500/20 px-3 py-1 rounded-full">Pustaka Templat Guru</span>
+                    <h2 class="text-3xl md:text-5xl font-bold text-white mt-4 font-display">6 Master Prompt OPR Menarik &amp; Contoh Hasil</h2>
+                    <p class="text-slate-400 mt-4 max-w-2xl mx-auto text-sm md:text-base leading-relaxed">
+                        Koleksi Master Prompt OPR mengikut kategori program sekolah di Malaysia. Setiap kad dilengkapi contoh poster hasil AI sebenar — klik gambar untuk zoom, salin terus atau ubah suai dalam penjana!
+                    </p>
+                </div>
+
+                <!-- Category Filter Pills -->
+                <div class="flex flex-wrap justify-center gap-2.5 mb-12" data-aos="fade-up">
+                    <button type="button" onclick="filterOprCards('semua', this)"
+                        class="opr-filter-btn active px-4 py-2 rounded-full text-xs font-bold bg-emerald-500 text-slate-950 border border-emerald-400 transition cursor-pointer">
+                        Semua (6)
+                    </button>
+                    <button type="button" onclick="filterOprCards('stem', this)"
+                        class="opr-filter-btn px-4 py-2 rounded-full text-xs font-bold bg-slate-900 text-slate-300 border border-slate-800 hover:border-cyan-500/40 hover:text-cyan-400 transition cursor-pointer">
+                        Kurikulum &amp; STEM
+                    </button>
+                    <button type="button" onclick="filterOprCards('kokurikulum', this)"
+                        class="opr-filter-btn px-4 py-2 rounded-full text-xs font-bold bg-slate-900 text-slate-300 border border-slate-800 hover:border-amber-500/40 hover:text-amber-400 transition cursor-pointer">
+                        Kokurikulum
+                    </button>
+                    <button type="button" onclick="filterOprCards('hem', this)"
+                        class="opr-filter-btn px-4 py-2 rounded-full text-xs font-bold bg-slate-900 text-slate-300 border border-slate-800 hover:border-emerald-500/40 hover:text-emerald-400 transition cursor-pointer">
+                        HEM &amp; Komuniti
+                    </button>
+                    <button type="button" onclick="filterOprCards('sambutan', this)"
+                        class="opr-filter-btn px-4 py-2 rounded-full text-xs font-bold bg-slate-900 text-slate-300 border border-slate-800 hover:border-purple-500/40 hover:text-purple-400 transition cursor-pointer">
+                        Sambutan &amp; LADAP
+                    </button>
+                </div>
+
+                <!-- Cards Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="opr-cards-grid">
+
+                    <!-- Card 1: Karnival STEM & Inovasi AI -->
+                    <article class="opr-template-card glass-card rounded-[2.5rem] border border-slate-800/85 hover:border-cyan-500/40 transition-all duration-300 overflow-hidden flex flex-col" data-category="stem" data-aos="fade-up">
+                        <div class="relative aspect-[3/4] bg-slate-900 overflow-hidden group cursor-pointer border-b border-slate-800"
+                            onclick="openImageModal('assets/img/opr_karnival_stem.jpg', 'Contoh Hasil OPR: Karnival STEM & Inovasi AI (SMK Taman Ilmu)')">
+                            <img src="assets/img/opr_karnival_stem.jpg" alt="Contoh Hasil OPR Karnival STEM dan Inovasi AI" class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105" loading="lazy">
+                            <div class="absolute top-4 left-4 flex flex-wrap gap-2">
+                                <span class="px-3 py-1 rounded-full bg-slate-950/90 text-cyan-400 border border-cyan-500/40 text-[10px] font-bold uppercase tracking-wider backdrop-blur-sm">Kurikulum / STEM</span>
+                            </div>
+                            <div class="absolute inset-0 bg-slate-950/45 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                <span class="bg-slate-900/95 text-cyan-400 text-xs font-bold px-4 py-2 rounded-full border border-cyan-500/40 flex items-center gap-2">
+                                    <i data-lucide="zoom-in" class="w-4 h-4"></i> Zoom Contoh Hasil
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="p-6 flex flex-col flex-grow">
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <h3 class="text-lg font-bold text-white font-display">1. Karnival STEM &amp; Inovasi AI</h3>
+                                <span class="text-[10px] font-bold text-cyan-400 bg-cyan-500/10 border border-cyan-500/20 px-2.5 py-0.5 rounded-full">4 Gambar</span>
+                            </div>
+                            <p class="text-xs text-slate-400 mb-4">Tema futuristik sian-biru neon untuk minggu sains, pameran inovasi, Micro:bit, kereta solar dan roket air.</p>
+
+                            <div class="bg-slate-950 rounded-2xl p-3.5 border border-slate-800 font-mono text-[11px] text-slate-300 max-h-44 overflow-y-auto mb-5">
+<pre id="prompt-stem" class="whitespace-pre-wrap font-mono">[NAMA SEKOLAH] = SMK TAMAN ILMU
+[NAMA PROGRAM] = KARNIVAL STEM &amp; INOVASI AI
+[TARIKH] = 14 MEI 2026
+[MASA] = 8.00 PAGI – 4.00 PETANG
+[TEMPAT] = DEWAN BESTARI
+[PENGANJUR] = PANITIA SAINS &amp; RBT
+[KATEGORI] = KURIKULUM / STEM
+
+[OBJEKTIF]
+jana 4 objektif yg sesuai
+
+[AKTIVITI / PELAKSANAAN]
+1. Pameran inovasi sains dan projek AI.
+2. Bengkel pengaturcaraan Micro:bit dan robotik.
+3. Pertandingan kereta solar dan roket air.
+4. Penyampaian hadiah dan majlis penutup.
+
+[IMPAK]
+Meningkatkan kefahaman praktikal STEM serta mencungkil bakat inovasi dan teknologi murid.
+
+[JUMLAH GAMBAR] = 4
+
+[LOGO SEKOLAH] = SEDIAKAN RUANG LOGO
+
+[WARNA TEMA] = FUTURISTIK STEM (SIAN, BIRU NEON &amp; PUTIH)
+
+[FORMAT] = A4 MENEGAK
+
+[BAHASA] = BAHASA MELAYU FORMAL (DBP)
+
+guna gambar dan logo yang di berikan</pre>
+                            </div>
+
+                            <div class="mt-auto grid grid-cols-2 gap-2.5">
+                                <button type="button" onclick="copyTextWithFeedback(document.getElementById('prompt-stem').innerText, this)"
+                                    class="py-2.5 px-3 bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 hover:bg-cyan-500 hover:text-slate-950 rounded-xl font-bold text-xs transition flex items-center justify-center gap-1.5 cursor-pointer">
+                                    <i data-lucide="copy" class="w-3.5 h-3.5"></i> Salin Prompt
+                                </button>
+                                <button type="button" onclick="loadPresetToBuilder('stem')"
+                                    class="py-2.5 px-3 bg-slate-900 text-slate-200 border border-slate-700 hover:border-emerald-400 hover:text-emerald-400 rounded-xl font-bold text-xs transition flex items-center justify-center gap-1.5 cursor-pointer">
+                                    <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i> Ubah Suai
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Card 2: Sambutan Hari Guru -->
+                    <article class="opr-template-card glass-card rounded-[2.5rem] border border-slate-800/85 hover:border-amber-500/40 transition-all duration-300 overflow-hidden flex flex-col" data-category="sambutan" data-aos="fade-up" data-aos-delay="100">
+                        <div class="relative aspect-[3/4] bg-slate-900 overflow-hidden group cursor-pointer border-b border-slate-800"
+                            onclick="openImageModal('assets/img/opr_hari_guru.jpg', 'Contoh Hasil OPR: Sambutan Hari Guru (SK Seri Jaya)')">
+                            <img src="assets/img/opr_hari_guru.jpg" alt="Contoh Hasil OPR Sambutan Hari Guru SK Seri Jaya" class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105" loading="lazy">
+                            <div class="absolute top-4 left-4 flex flex-wrap gap-2">
+                                <span class="px-3 py-1 rounded-full bg-slate-950/90 text-amber-400 border border-amber-500/40 text-[10px] font-bold uppercase tracking-wider backdrop-blur-sm">Sambutan Sekolah</span>
+                            </div>
+                            <div class="absolute inset-0 bg-slate-950/45 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                <span class="bg-slate-900/95 text-amber-400 text-xs font-bold px-4 py-2 rounded-full border border-amber-500/40 flex items-center gap-2">
+                                    <i data-lucide="zoom-in" class="w-4 h-4"></i> Zoom Contoh Hasil
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="p-6 flex flex-col flex-grow">
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <h3 class="text-lg font-bold text-white font-display">2. Sambutan Hari Guru</h3>
+                                <span class="text-[10px] font-bold text-amber-400 bg-amber-500/10 border border-amber-500/20 px-2.5 py-0.5 rounded-full">3 Gambar</span>
+                            </div>
+                            <p class="text-xs text-slate-400 mb-4">Tema elegan korporat biru diraja &amp; emas sesuai untuk majlis rasmi penghargaan warga pendidik.</p>
+
+                            <div class="bg-slate-950 rounded-2xl p-3.5 border border-slate-800 font-mono text-[11px] text-slate-300 max-h-44 overflow-y-auto mb-5">
+<pre id="prompt-hariguru" class="whitespace-pre-wrap font-mono">[NAMA SEKOLAH] = SK SERI JAYA
+[NAMA PROGRAM] = SAMBUTAN HARI GURU PERINGKAT SEKOLAH
+[TARIKH] = 16 MEI 2026
+[MASA] = 7.30 PAGI – 1.00 PETANG
+[TEMPAT] = DEWAN WAWASAN
+[PENGANJUR] = KELAB GURU DAN STAF
+[KATEGORI] = KEBUDAYAAN / SEKOLAH
+
+[OBJEKTIF]
+jana 4 objektif yg sesuai
+
+[AKTIVITI / PELAKSANAAN]
+1. Perhimpunan khas dan bacaan perutusan.
+2. Lafaz ikrar guru dan persembahan murid.
+3. Acara sukaneka ceria bersama guru.
+4. Anugerah Guru Inovatif dan jamuan.
+
+[IMPAK]
+Memperkukuh penghargaan murid terhadap guru serta menyemai suasana sekolah yang harmoni dan sejahtera.
+
+[JUMLAH GAMBAR] = 3
+
+[LOGO SEKOLAH] = SEDIAKAN RUANG LOGO
+
+[WARNA TEMA] = ELEGAN KORPORAT (BIRU DIRAJA, EMAS &amp; KRIM)
+
+[FORMAT] = A4 MENEGAK
+
+[BAHASA] = BAHASA MELAYU FORMAL (DBP)
+
+guna gambar dan logo yang di berikan</pre>
+                            </div>
+
+                            <div class="mt-auto grid grid-cols-2 gap-2.5">
+                                <button type="button" onclick="copyTextWithFeedback(document.getElementById('prompt-hariguru').innerText, this)"
+                                    class="py-2.5 px-3 bg-amber-500/15 text-amber-300 border border-amber-500/30 hover:bg-amber-500 hover:text-slate-950 rounded-xl font-bold text-xs transition flex items-center justify-center gap-1.5 cursor-pointer">
+                                    <i data-lucide="copy" class="w-3.5 h-3.5"></i> Salin Prompt
+                                </button>
+                                <button type="button" onclick="loadPresetToBuilder('hariguru')"
+                                    class="py-2.5 px-3 bg-slate-900 text-slate-200 border border-slate-700 hover:border-emerald-400 hover:text-emerald-400 rounded-xl font-bold text-xs transition flex items-center justify-center gap-1.5 cursor-pointer">
+                                    <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i> Ubah Suai
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Card 3: Perkhemahan Perdana Unit Beruniform -->
+                    <article class="opr-template-card glass-card rounded-[2.5rem] border border-slate-800/85 hover:border-emerald-500/40 transition-all duration-300 overflow-hidden flex flex-col" data-category="kokurikulum" data-aos="fade-up" data-aos-delay="200">
+                        <div class="relative aspect-[3/4] bg-slate-900 overflow-hidden group cursor-pointer border-b border-slate-800"
+                            onclick="openImageModal('assets/img/opr_perkhemahan.jpg', 'Contoh Hasil OPR: Perkhemahan Unit Beruniform (SMK Dato Bentara)')">
+                            <img src="assets/img/opr_perkhemahan.jpg" alt="Contoh Hasil OPR Perkhemahan Unit Beruniform" class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105" loading="lazy">
+                            <div class="absolute top-4 left-4 flex flex-wrap gap-2">
+                                <span class="px-3 py-1 rounded-full bg-slate-950/90 text-emerald-400 border border-emerald-500/40 text-[10px] font-bold uppercase tracking-wider backdrop-blur-sm">Kokurikulum</span>
+                            </div>
+                            <div class="absolute inset-0 bg-slate-950/45 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                <span class="bg-slate-900/95 text-emerald-400 text-xs font-bold px-4 py-2 rounded-full border border-emerald-500/40 flex items-center gap-2">
+                                    <i data-lucide="zoom-in" class="w-4 h-4"></i> Zoom Contoh Hasil
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="p-6 flex flex-col flex-grow">
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <h3 class="text-lg font-bold text-white font-display">3. Perkhemahan Beruniform</h3>
+                                <span class="text-[10px] font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-0.5 rounded-full">4 Gambar</span>
+                            </div>
+                            <p class="text-xs text-slate-400 mb-4">Tema kembara alam hijau zamrud, khaki &amp; oren untuk laporan perkhemahan, ikatan gajet dan ikhtiar hidup.</p>
+
+                            <div class="bg-slate-950 rounded-2xl p-3.5 border border-slate-800 font-mono text-[11px] text-slate-300 max-h-44 overflow-y-auto mb-5">
+<pre id="prompt-perkhemahan" class="whitespace-pre-wrap font-mono">[NAMA SEKOLAH] = SMK DATO' BENTARA
+[NAMA PROGRAM] = PERKHEMAHAN UNIT BERUNIFORM
+[TARIKH] = 20 JUN 2026
+[MASA] = 2 HARI 1 MALAM
+[TEMPAT] = KEM RIMBA LESTARI
+[PENGANJUR] = UNIT KOKURIKULUM
+[KATEGORI] = KOKURIKULUM
+
+[OBJEKTIF]
+jana 4 objektif yg sesuai
+
+[AKTIVITI / PELAKSANAAN]
+1. Pemasangan khemah dan taklimat keselamatan.
+2. Pertandingan ikatan, gajet dan masakan rimba.
+3. Aktiviti rentas halangan dan malam kebudayaan.
+4. Penyampaian hadiah dan majlis penutup.
+
+[IMPAK]
+Melahirkan murid yang berdisiplin, berani berdikari serta tinggi semangat kerja berpasukan.
+
+[JUMLAH GAMBAR] = 4
+
+[LOGO SEKOLAH] = SEDIAKAN RUANG LOGO
+
+[WARNA TEMA] = KEMBARA ALAM (HIJAU ZAMRUD, KHAKI &amp; OREN)
+
+[FORMAT] = A4 MENEGAK
+
+[BAHASA] = BAHASA MELAYU FORMAL (DBP)
+
+guna gambar dan logo yang di berikan</pre>
+                            </div>
+
+                            <div class="mt-auto grid grid-cols-2 gap-2.5">
+                                <button type="button" onclick="copyTextWithFeedback(document.getElementById('prompt-perkhemahan').innerText, this)"
+                                    class="py-2.5 px-3 bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500 hover:text-slate-950 rounded-xl font-bold text-xs transition flex items-center justify-center gap-1.5 cursor-pointer">
+                                    <i data-lucide="copy" class="w-3.5 h-3.5"></i> Salin Prompt
+                                </button>
+                                <button type="button" onclick="loadPresetToBuilder('perkhemahan')"
+                                    class="py-2.5 px-3 bg-slate-900 text-slate-200 border border-slate-700 hover:border-emerald-400 hover:text-emerald-400 rounded-xl font-bold text-xs transition flex items-center justify-center gap-1.5 cursor-pointer">
+                                    <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i> Ubah Suai
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Card 4: Gotong-Royong Madani & Sekolah Lestari -->
+                    <article class="opr-template-card glass-card rounded-[2.5rem] border border-slate-800/85 hover:border-teal-500/40 transition-all duration-300 overflow-hidden flex flex-col" data-category="hem" data-aos="fade-up">
+                        <div class="relative aspect-[3/4] bg-slate-900 overflow-hidden group cursor-pointer border-b border-slate-800"
+                            onclick="openImageModal('assets/img/opr_gotong_royong.jpg', 'Contoh Hasil OPR: Gotong-Royong Madani (SK Bukit Permata)')">
+                            <img src="assets/img/opr_gotong_royong.jpg" alt="Contoh Hasil OPR Gotong-Royong Madani" class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105" loading="lazy">
+                            <div class="absolute top-4 left-4 flex flex-wrap gap-2">
+                                <span class="px-3 py-1 rounded-full bg-slate-950/90 text-teal-400 border border-teal-500/40 text-[10px] font-bold uppercase tracking-wider backdrop-blur-sm">HEM &amp; Komuniti</span>
+                            </div>
+                            <div class="absolute inset-0 bg-slate-950/45 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                <span class="bg-slate-900/95 text-teal-400 text-xs font-bold px-4 py-2 rounded-full border border-teal-500/40 flex items-center gap-2">
+                                    <i data-lucide="zoom-in" class="w-4 h-4"></i> Zoom Contoh Hasil
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="p-6 flex flex-col flex-grow">
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <h3 class="text-lg font-bold text-white font-display">4. Gotong-Royong Madani</h3>
+                                <span class="text-[10px] font-bold text-teal-400 bg-teal-500/10 border border-teal-500/20 px-2.5 py-0.5 rounded-full">3 Gambar</span>
+                            </div>
+                            <p class="text-xs text-slate-400 mb-4">Tema Eco Hijau Lestari yang segar untuk program keceriaan sekolah, kelestarian dan penglibatan PIBG.</p>
+
+                            <div class="bg-slate-950 rounded-2xl p-3.5 border border-slate-800 font-mono text-[11px] text-slate-300 max-h-44 overflow-y-auto mb-5">
+<pre id="prompt-gotongroyong" class="whitespace-pre-wrap font-mono">[NAMA SEKOLAH] = SK BUKIT PERMATA
+[NAMA PROGRAM] = GOTONG-ROYONG MADANI &amp; SEKOLAH LESTARI
+[TARIKH] = 18 JULAI 2026
+[MASA] = 8.00 PAGI – 12.30 TENGAH HARI
+[TEMPAT] = KAWASAN SEKOLAH
+[PENGANJUR] = UNIT HEM &amp; PIBG
+[KATEGORI] = HAL EHWAL MURID (HEM)
+
+[OBJEKTIF]
+jana 4 objektif yg sesuai
+
+[AKTIVITI / PELAKSANAAN]
+1. Taklimat pembahagian zon dan senamrobik pagi.
+2. Pembersihan kawasan dan keceriaan kelas.
+3. Penanaman pokok herba dan sudut kitar semula.
+4. Jamuan muafakat warga sekolah dan PIBG.
+
+[IMPAK]
+Meningkatkan keceriaan fizikal sekolah serta memperkukuh kerjasama komuniti dan PIBG.
+
+[JUMLAH GAMBAR] = 3
+
+[LOGO SEKOLAH] = SEDIAKAN RUANG LOGO
+
+[WARNA TEMA] = ECO HIJAU LESTARI (HIJAU DAUN, PUTIH &amp; BIRU LANGIT)
+
+[FORMAT] = A4 MENEGAK
+
+[BAHASA] = BAHASA MELAYU FORMAL (DBP)
+
+guna gambar dan logo yang di berikan</pre>
+                            </div>
+
+                            <div class="mt-auto grid grid-cols-2 gap-2.5">
+                                <button type="button" onclick="copyTextWithFeedback(document.getElementById('prompt-gotongroyong').innerText, this)"
+                                    class="py-2.5 px-3 bg-teal-500/15 text-teal-300 border border-teal-500/30 hover:bg-teal-500 hover:text-slate-950 rounded-xl font-bold text-xs transition flex items-center justify-center gap-1.5 cursor-pointer">
+                                    <i data-lucide="copy" class="w-3.5 h-3.5"></i> Salin Prompt
+                                </button>
+                                <button type="button" onclick="loadPresetToBuilder('gotongroyong')"
+                                    class="py-2.5 px-3 bg-slate-900 text-slate-200 border border-slate-700 hover:border-emerald-400 hover:text-emerald-400 rounded-xl font-bold text-xs transition flex items-center justify-center gap-1.5 cursor-pointer">
+                                    <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i> Ubah Suai
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Card 5: Sambutan Bulan Kebangsaan -->
+                    <article class="opr-template-card glass-card rounded-[2.5rem] border border-slate-800/85 hover:border-rose-500/40 transition-all duration-300 overflow-hidden flex flex-col" data-category="sambutan" data-aos="fade-up" data-aos-delay="100">
+                        <div class="relative aspect-[3/4] bg-slate-900 overflow-hidden group cursor-pointer border-b border-slate-800"
+                            onclick="openImageModal('assets/img/opr_merdeka.jpg', 'Contoh Hasil OPR: Sambutan Bulan Kebangsaan (SK Sinar Harapan)')">
+                            <img src="assets/img/opr_merdeka.jpg" alt="Contoh Hasil OPR Sambutan Bulan Kebangsaan" class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105" loading="lazy">
+                            <div class="absolute top-4 left-4 flex flex-wrap gap-2">
+                                <span class="px-3 py-1 rounded-full bg-slate-950/90 text-rose-400 border border-rose-500/40 text-[10px] font-bold uppercase tracking-wider backdrop-blur-sm">Patriotik / Kenegaraan</span>
+                            </div>
+                            <div class="absolute inset-0 bg-slate-950/45 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                <span class="bg-slate-900/95 text-rose-400 text-xs font-bold px-4 py-2 rounded-full border border-rose-500/40 flex items-center gap-2">
+                                    <i data-lucide="zoom-in" class="w-4 h-4"></i> Zoom Contoh Hasil
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="p-6 flex flex-col flex-grow">
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <h3 class="text-lg font-bold text-white font-display">5. Sambutan Bulan Kebangsaan</h3>
+                                <span class="text-[10px] font-bold text-rose-400 bg-rose-500/10 border border-rose-500/20 px-2.5 py-0.5 rounded-full">3 Gambar</span>
+                            </div>
+                            <p class="text-xs text-slate-400 mb-4">Tema patriotik Jalur Gemilang &amp; Bunga Raya khas untuk laporan sambutan kemerdekaan dan Hari Malaysia.</p>
+
+                            <div class="bg-slate-950 rounded-2xl p-3.5 border border-slate-800 font-mono text-[11px] text-slate-300 max-h-44 overflow-y-auto mb-5">
+<pre id="prompt-merdeka" class="whitespace-pre-wrap font-mono">[NAMA SEKOLAH] = SK SINAR HARAPAN
+[NAMA PROGRAM] = SAMBUTAN BULAN KEBANGSAAN
+[TARIKH] = 30 OGOS 2026
+[MASA] = 7.40 PAGI – 1.00 PETANG
+[TEMPAT] = DATARAN PERHIMPUNAN
+[PENGANJUR] = PANITIA SEJARAH
+[KATEGORI] = PATRIOTIK / KENEGARAAN
+
+[OBJEKTIF]
+jana 4 objektif yg sesuai
+
+[AKTIVITI / PELAKSANAAN]
+1. Perarakan Jalur Gemilang dan lagu patriotik.
+2. Pertandingan pakaian beragam dan deklamasi sajak.
+3. Kuiz sejarah kemerdekaan dan pameran tokoh.
+4. Laungan Merdeka dan penyampaian hadiah.
+
+[IMPAK]
+Memupuk jati diri patriotik serta memperkukuh semangat perpaduan dalam kalangan murid.
+
+[JUMLAH GAMBAR] = 3
+
+[LOGO SEKOLAH] = SEDIAKAN RUANG LOGO
+
+[WARNA TEMA] = PATRIOTIK MALAYSIA (MERAH, BIRU TUA, KUNING &amp; PUTIH)
+
+[FORMAT] = A4 MENEGAK
+
+[BAHASA] = BAHASA MELAYU FORMAL (DBP)
+
+guna gambar dan logo yang di berikan</pre>
+                            </div>
+
+                            <div class="mt-auto grid grid-cols-2 gap-2.5">
+                                <button type="button" onclick="copyTextWithFeedback(document.getElementById('prompt-merdeka').innerText, this)"
+                                    class="py-2.5 px-3 bg-rose-500/15 text-rose-300 border border-rose-500/30 hover:bg-rose-500 hover:text-slate-950 rounded-xl font-bold text-xs transition flex items-center justify-center gap-1.5 cursor-pointer">
+                                    <i data-lucide="copy" class="w-3.5 h-3.5"></i> Salin Prompt
+                                </button>
+                                <button type="button" onclick="loadPresetToBuilder('merdeka')"
+                                    class="py-2.5 px-3 bg-slate-900 text-slate-200 border border-slate-700 hover:border-emerald-400 hover:text-emerald-400 rounded-xl font-bold text-xs transition flex items-center justify-center gap-1.5 cursor-pointer">
+                                    <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i> Ubah Suai
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Card 6: Bengkel AI & PdP Digital (LADAP) -->
+                    <article class="opr-template-card glass-card rounded-[2.5rem] border border-slate-800/85 hover:border-purple-500/40 transition-all duration-300 overflow-hidden flex flex-col" data-category="sambutan" data-aos="fade-up" data-aos-delay="200">
+                        <div class="relative aspect-[3/4] bg-slate-900 overflow-hidden group cursor-pointer border-b border-slate-800"
+                            onclick="openImageModal('assets/img/opr_ladap_ai.jpg', 'Contoh Hasil OPR: Bengkel AI & PdP Digital LADAP (SMK Seri Damai)')">
+                            <img src="assets/img/opr_ladap_ai.jpg" alt="Contoh Hasil OPR Bengkel AI dan PdP Digital LADAP" class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105" loading="lazy">
+                            <div class="absolute top-4 left-4 flex flex-wrap gap-2">
+                                <span class="px-3 py-1 rounded-full bg-slate-950/90 text-purple-400 border border-purple-500/40 text-[10px] font-bold uppercase tracking-wider backdrop-blur-sm">Latihan Guru (LADAP)</span>
+                            </div>
+                            <div class="absolute inset-0 bg-slate-950/45 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                <span class="bg-slate-900/95 text-purple-400 text-xs font-bold px-4 py-2 rounded-full border border-purple-500/40 flex items-center gap-2">
+                                    <i data-lucide="zoom-in" class="w-4 h-4"></i> Zoom Contoh Hasil
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="p-6 flex flex-col flex-grow">
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <h3 class="text-lg font-bold text-white font-display">6. Bengkel AI &amp; PdP Digital</h3>
+                                <span class="text-[10px] font-bold text-purple-400 bg-purple-500/10 border border-purple-500/20 px-2.5 py-0.5 rounded-full">2 Gambar</span>
+                            </div>
+                            <p class="text-xs text-slate-400 mb-4">Tema korporat minimalis moden untuk laporan LADAP, PLC, mesyuarat panitia dan bengkel ICT guru.</p>
+
+                            <div class="bg-slate-950 rounded-2xl p-3.5 border border-slate-800 font-mono text-[11px] text-slate-300 max-h-44 overflow-y-auto mb-5">
+<pre id="prompt-ladap" class="whitespace-pre-wrap font-mono">[NAMA SEKOLAH] = SMK SERI DAMAI
+[NAMA PROGRAM] = BENGKEL AI &amp; PDP DIGITAL (LADAP)
+[TARIKH] = 10 OKTOBER 2026
+[MASA] = 8.30 PAGI – 1.30 PETANG
+[TEMPAT] = MAKMAL KOMPUTER 1
+[PENGANJUR] = UNIT LADAP &amp; ICT
+[KATEGORI] = LATIHAN GURU (LADAP)
+
+[OBJEKTIF]
+jana 4 objektif yg sesuai
+
+[AKTIVITI / PELAKSANAAN]
+1. Taklimat pengenalan AI dalam pendidikan abad ke-21.
+2. Bengkel hands-on penjanaan bahan menggunakan Gemini.
+3. Pembentangan hasil kerja interaktif mengikut panitia.
+4. Sesi soal jawab, refleksi dan rumusan bengkel.
+
+[IMPAK]
+Meningkatkan kecekapan digital guru serta mempercepat penyediaan bahan PdP berasaskan AI.
+
+[JUMLAH GAMBAR] = 2
+
+[LOGO SEKOLAH] = SEDIAKAN RUANG LOGO
+
+[WARNA TEMA] = MINIMALIS MODEN PROFESIONAL (UNGU KORPORAT, BIRU &amp; KELABU)
+
+[FORMAT] = A4 MENEGAK
+
+[BAHASA] = BAHASA MELAYU FORMAL (DBP)
+
+guna gambar dan logo yang di berikan</pre>
+                            </div>
+
+                            <div class="mt-auto grid grid-cols-2 gap-2.5">
+                                <button type="button" onclick="copyTextWithFeedback(document.getElementById('prompt-ladap').innerText, this)"
+                                    class="py-2.5 px-3 bg-purple-500/15 text-purple-300 border border-purple-500/30 hover:bg-purple-500 hover:text-slate-950 rounded-xl font-bold text-xs transition flex items-center justify-center gap-1.5 cursor-pointer">
+                                    <i data-lucide="copy" class="w-3.5 h-3.5"></i> Salin Prompt
+                                </button>
+                                <button type="button" onclick="loadPresetToBuilder('ladap')"
+                                    class="py-2.5 px-3 bg-slate-900 text-slate-200 border border-slate-700 hover:border-emerald-400 hover:text-emerald-400 rounded-xl font-bold text-xs transition flex items-center justify-center gap-1.5 cursor-pointer">
+                                    <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i> Ubah Suai
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════ -->
+        <!-- Tip Pakar Penjanaan OPR -->
+        <!-- ═══════════════════════════════════════ -->
+        <section class="py-20 bg-slate-950 border-t border-slate-900">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12" data-aos="fade-up">
+                    <span class="text-emerald-400 font-bold tracking-widest text-xs uppercase bg-emerald-500/10 border border-emerald-500/20 px-3 py-1 rounded-full">Tip Profesional</span>
+                    <h2 class="text-2xl md:text-4xl font-bold text-white mt-4 font-display">Petua OPR Kemas &amp; Bebas Ralat Ejaan</h2>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="glass-card p-6 rounded-3xl border border-slate-800" data-aos="fade-up">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center mb-4 border border-emerald-500/25">
+                            <i data-lucide="spell-check" class="w-5 h-5"></i>
+                        </div>
+                        <h4 class="font-bold text-white font-display mb-2">Ayat Ringkas &amp; Padat</h4>
+                        <p class="text-xs text-slate-400 leading-relaxed">Hadkan setiap poin aktiviti kepada 5 hingga 8 patah perkataan supaya AI dapat melukis tulisan dengan lebih tajam dan jelas.</p>
+                    </div>
+
+                    <div class="glass-card p-6 rounded-3xl border border-slate-800" data-aos="fade-up" data-aos-delay="100">
+                        <div class="w-10 h-10 rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center mb-4 border border-cyan-500/25">
+                            <i data-lucide="message-square-diff" class="w-5 h-5"></i>
+                        </div>
+                        <h4 class="font-bold text-white font-display mb-2">Sunting Secara Perbualan</h4>
+                        <p class="text-xs text-slate-400 leading-relaxed">Jika terdapat satu perkataan tersalah eja, balas sahaja di Gemini: <em>"Betulkan ejaan X kepada Y tanpa ubah reka bentuk asal."</em></p>
+                    </div>
+
+                    <div class="glass-card p-6 rounded-3xl border border-slate-800" data-aos="fade-up" data-aos-delay="200">
+                        <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center mb-4 border border-amber-500/25">
+                            <i data-lucide="camera" class="w-5 h-5"></i>
+                        </div>
+                        <h4 class="font-bold text-white font-display mb-2">2 Hingga 4 Foto Sahaja</h4>
+                        <p class="text-xs text-slate-400 leading-relaxed">Bilangan foto antara 2 hingga 4 keping memberikan susun atur grid A4 yang seimbang tanpa menyebabkan gambar terlalu kecil.</p>
+                    </div>
+
+                    <div class="glass-card p-6 rounded-3xl border border-slate-800" data-aos="fade-up" data-aos-delay="300">
+                        <div class="w-10 h-10 rounded-xl bg-purple-500/15 text-purple-400 flex items-center justify-center mb-4 border border-purple-500/25">
+                            <i data-lucide="shield-check" class="w-5 h-5"></i>
+                        </div>
+                        <h4 class="font-bold text-white font-display mb-2">Logo Latar Lutsinar</h4>
+                        <p class="text-xs text-slate-400 leading-relaxed">Muat naik logo sekolah berformat PNG berlatar putih atau lutsinar supaya lebih kemas apabila diletakkan di ruang kepala laporan.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Lightbox Modal for Zooming OPR Posters -->
+    <div id="image-modal"
+        class="fixed inset-0 z-[120] hidden bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4"
+        onclick="closeImageModal()">
+        <div class="relative max-w-4xl w-full bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden shadow-2xl"
+            onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-slate-800 bg-slate-950/80">
+                <h3 id="modal-image-title" class="text-sm md:text-base font-bold text-white font-display">Paparan OPR A4</h3>
+                <button type="button" onclick="closeImageModal()"
+                    class="p-2 text-slate-400 hover:text-white bg-slate-900 rounded-xl border border-slate-800 transition cursor-pointer"
+                    aria-label="Tutup paparan zoom">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="p-4 md:p-6 bg-slate-950 max-h-[82vh] overflow-y-auto flex items-center justify-center">
+                <img id="modal-image-src" src="assets/img/opr_sukan_tahunan.jpg" alt="Contoh Hasil OPR HD" class="max-w-full max-h-[76vh] object-contain rounded-xl shadow-lg">
+            </div>
+            <div class="px-6 py-3 border-t border-slate-800 bg-slate-950/80 text-center">
+                <span class="text-xs text-slate-400">Tekan mana-mana kawasan di luar atau kekunci ESC untuk menutup paparan zoom.</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 border-t border-slate-900 py-10">
+        <div class="container mx-auto px-6 text-center">
+            <div class="flex flex-wrap justify-center gap-4 mb-4 text-sm font-semibold">
+                <a href="index.html" class="text-slate-400 hover:text-cyan-400 transition cursor-pointer">Laman Utama</a>
+                <a href="generatif_ai.html" class="text-slate-400 hover:text-cyan-400 transition cursor-pointer">Generatif AI</a>
+                <a href="visual_ai.html" class="text-slate-400 hover:text-cyan-400 transition cursor-pointer">Visual AI</a>
+                <a href="gamifikasi_ai.html" class="text-slate-400 hover:text-cyan-400 transition cursor-pointer">Gamifikasi AI</a>
+                <a href="video_ai.html" class="text-slate-400 hover:text-cyan-400 transition cursor-pointer">Video AI</a>
+                <a href="bina_opr.html" class="text-emerald-400 hover:text-cyan-400 transition cursor-pointer font-bold">Bina OPR</a>
+                <a href="bina_kertas_kerja.html" class="text-slate-400 hover:text-cyan-400 transition cursor-pointer">Bina Kertas Kerja</a>
+                <a href="bina_site.html" class="text-slate-400 hover:text-cyan-400 transition cursor-pointer">Bina Google Site</a>
+            </div>
+            <p class="text-slate-500 text-sm font-medium">&copy; 2026 AI4STEM Hub. Modul Bina OPR AI.</p>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})"
+        class="fixed bottom-6 right-6 w-12 h-12 bg-emerald-500 text-slate-950 rounded-full shadow-lg opacity-0 translate-y-4 pointer-events-none transition-all duration-300 z-50 flex items-center justify-center hover:bg-emerald-400 border border-emerald-400/20 shadow-glow-green cursor-pointer"
+        aria-label="Kembali ke atas">
+        <i data-lucide="arrow-up" class="w-5 h-5 text-slate-950"></i>
+    </button>
+
+    <!-- Vendor Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Custom Scripts -->
+    <script src="assets/js/main.js"></script>
+
+    <script>
+        const OPR_PRESETS = {
+            sukan: {
+                sekolah: "SMK SERI DAMAI",
+                program: "SUKAN TAHUNAN SEKOLAH",
+                tarikh: "1 NOVEMBER 2026",
+                masa: "8.00 PAGI – 5.00 PETANG",
+                tempat: "PADANG SEKOLAH",
+                penganjur: "UNIT KOKURIKULUM",
+                kategori: "KOKURIKULUM",
+                autoObjektif: true,
+                objektif: "jana 4 objektif yg sesuai",
+                aktiviti: "1. Majlis perasmian sukan tahunan.\n2. Acara olahraga dan sukaneka.\n3. Pertandingan antara rumah sukan.\n4. Penyampaian hadiah dan majlis penutup.",
+                impak: "Meningkatkan penglibatan murid dalam aktiviti sukan serta membentuk disiplin, kerjasama dan semangat kesukanan.",
+                gambar: "3",
+                logo: "SEDIAKAN RUANG LOGO",
+                tema: "SPORTY",
+                format: "A4 MENEGAK",
+                bahasa: "BAHASA MELAYU FORMAL (DBP)",
+                gunaAset: true
+            },
+            stem: {
+                sekolah: "SMK TAMAN ILMU",
+                program: "KARNIVAL STEM & INOVASI AI",
+                tarikh: "14 MEI 2026",
+                masa: "8.00 PAGI – 4.00 PETANG",
+                tempat: "DEWAN BESTARI",
+                penganjur: "PANITIA SAINS & RBT",
+                kategori: "KURIKULUM / STEM",
+                autoObjektif: true,
+                objektif: "jana 4 objektif yg sesuai",
+                aktiviti: "1. Pameran inovasi sains dan projek AI.\n2. Bengkel pengaturcaraan Micro:bit dan robotik.\n3. Pertandingan kereta solar dan roket air.\n4. Penyampaian hadiah dan majlis penutup.",
+                impak: "Meningkatkan kefahaman praktikal STEM serta mencungkil bakat inovasi dan teknologi murid.",
+                gambar: "4",
+                logo: "SEDIAKAN RUANG LOGO",
+                tema: "FUTURISTIK STEM (SIAN, BIRU NEON & PUTIH)",
+                format: "A4 MENEGAK",
+                bahasa: "BAHASA MELAYU FORMAL (DBP)",
+                gunaAset: true
+            },
+            hariguru: {
+                sekolah: "SK SERI JAYA",
+                program: "SAMBUTAN HARI GURU PERINGKAT SEKOLAH",
+                tarikh: "16 MEI 2026",
+                masa: "7.30 PAGI – 1.00 PETANG",
+                tempat: "DEWAN WAWASAN",
+                penganjur: "KELAB GURU DAN STAF",
+                kategori: "KEBUDAYAAN / SEKOLAH",
+                autoObjektif: true,
+                objektif: "jana 4 objektif yg sesuai",
+                aktiviti: "1. Perhimpunan khas dan bacaan perutusan.\n2. Lafaz ikrar guru dan persembahan murid.\n3. Acara sukaneka ceria bersama guru.\n4. Anugerah Guru Inovatif dan jamuan.",
+                impak: "Memperkukuh penghargaan murid terhadap guru serta menyemai suasana sekolah yang harmoni dan sejahtera.",
+                gambar: "3",
+                logo: "SEDIAKAN RUANG LOGO",
+                tema: "ELEGAN KORPORAT (BIRU DIRAJA, EMAS & KRIM)",
+                format: "A4 MENEGAK",
+                bahasa: "BAHASA MELAYU FORMAL (DBP)",
+                gunaAset: true
+            },
+            perkhemahan: {
+                sekolah: "SMK DATO' BENTARA",
+                program: "PERKHEMAHAN UNIT BERUNIFORM",
+                tarikh: "20 JUN 2026",
+                masa: "2 HARI 1 MALAM",
+                tempat: "KEM RIMBA LESTARI",
+                penganjur: "UNIT KOKURIKULUM",
+                kategori: "KOKURIKULUM",
+                autoObjektif: true,
+                objektif: "jana 4 objektif yg sesuai",
+                aktiviti: "1. Pemasangan khemah dan taklimat keselamatan.\n2. Pertandingan ikatan, gajet dan masakan rimba.\n3. Aktiviti rentas halangan dan malam kebudayaan.\n4. Penyampaian hadiah dan majlis penutup.",
+                impak: "Melahirkan murid yang berdisiplin, berani berdikari serta tinggi semangat kerja berpasukan.",
+                gambar: "4",
+                logo: "SEDIAKAN RUANG LOGO",
+                tema: "KEMBARA ALAM (HIJAU ZAMRUD, KHAKI & OREN)",
+                format: "A4 MENEGAK",
+                bahasa: "BAHASA MELAYU FORMAL (DBP)",
+                gunaAset: true
+            },
+            gotongroyong: {
+                sekolah: "SK BUKIT PERMATA",
+                program: "GOTONG-ROYONG MADANI & SEKOLAH LESTARI",
+                tarikh: "18 JULAI 2026",
+                masa: "8.00 PAGI – 12.30 TENGAH HARI",
+                tempat: "KAWASAN SEKOLAH",
+                penganjur: "UNIT HEM & PIBG",
+                kategori: "HAL EHWAL MURID (HEM)",
+                autoObjektif: true,
+                objektif: "jana 4 objektif yg sesuai",
+                aktiviti: "1. Taklimat pembahagian zon dan senamrobik pagi.\n2. Pembersihan kawasan dan keceriaan kelas.\n3. Penanaman pokok herba dan sudut kitar semula.\n4. Jamuan muafakat warga sekolah dan PIBG.",
+                impak: "Meningkatkan keceriaan fizikal sekolah serta memperkukuh kerjasama komuniti dan PIBG.",
+                gambar: "3",
+                logo: "SEDIAKAN RUANG LOGO",
+                tema: "ECO HIJAU LESTARI (HIJAU DAUN, PUTIH & BIRU LANGIT)",
+                format: "A4 MENEGAK",
+                bahasa: "BAHASA MELAYU FORMAL (DBP)",
+                gunaAset: true
+            },
+            merdeka: {
+                sekolah: "SK SINAR HARAPAN",
+                program: "SAMBUTAN BULAN KEBANGSAAN",
+                tarikh: "30 OGOS 2026",
+                masa: "7.40 PAGI – 1.00 PETANG",
+                tempat: "DATARAN PERHIMPUNAN",
+                penganjur: "PANITIA SEJARAH",
+                kategori: "PATRIOTIK / KENEGARAAN",
+                autoObjektif: true,
+                objektif: "jana 4 objektif yg sesuai",
+                aktiviti: "1. Perarakan Jalur Gemilang dan lagu patriotik.\n2. Pertandingan pakaian beragam dan deklamasi sajak.\n3. Kuiz sejarah kemerdekaan dan pameran tokoh.\n4. Laungan Merdeka dan penyampaian hadiah.",
+                impak: "Memupuk jati diri patriotik serta memperkukuh semangat perpaduan dalam kalangan murid.",
+                gambar: "3",
+                logo: "SEDIAKAN RUANG LOGO",
+                tema: "PATRIOTIK MALAYSIA (MERAH, BIRU TUA, KUNING & PUTIH)",
+                format: "A4 MENEGAK",
+                bahasa: "BAHASA MELAYU FORMAL (DBP)",
+                gunaAset: true
+            },
+            ladap: {
+                sekolah: "SMK SERI DAMAI",
+                program: "BENGKEL AI & PDP DIGITAL (LADAP)",
+                tarikh: "10 OKTOBER 2026",
+                masa: "8.30 PAGI – 1.30 PETANG",
+                tempat: "MAKMAL KOMPUTER 1",
+                penganjur: "UNIT LADAP & ICT",
+                kategori: "LATIHAN GURU (LADAP)",
+                autoObjektif: true,
+                objektif: "jana 4 objektif yg sesuai",
+                aktiviti: "1. Taklimat pengenalan AI dalam pendidikan abad ke-21.\n2. Bengkel hands-on penjanaan bahan menggunakan Gemini.\n3. Pembentangan hasil kerja interaktif mengikut panitia.\n4. Sesi soal jawab, refleksi dan rumusan bengkel.",
+                impak: "Meningkatkan kecekapan digital guru serta mempercepat penyediaan bahan PdP berasaskan AI.",
+                gambar: "2",
+                logo: "SEDIAKAN RUANG LOGO",
+                tema: "MINIMALIS MODEN PROFESIONAL (UNGU KORPORAT, BIRU & KELABU)",
+                format: "A4 MENEGAK",
+                bahasa: "BAHASA MELAYU FORMAL (DBP)",
+                gunaAset: true
+            }
+        };
+
+        function toggleAutoObjektif() {
+            const autoCheck = document.getElementById('opr-auto-objektif');
+            const objBox = document.getElementById('opr-objektif');
+            if (autoCheck.checked) {
+                objBox.value = "jana 4 objektif yg sesuai";
+                objBox.disabled = true;
+                objBox.classList.add('opacity-70');
+            } else {
+                if (objBox.value.trim() === "jana 4 objektif yg sesuai") {
+                    objBox.value = "1. Objektif pertama program.\n2. Objektif kedua program.\n3. Objektif ketiga program.\n4. Objektif keempat program.";
+                }
+                objBox.disabled = false;
+                objBox.classList.remove('opacity-70');
+            }
+            generateCustomOprPrompt();
+        }
+
+        function generateCustomOprPrompt() {
+            const sekolah = document.getElementById('opr-sekolah').value.trim() || '[NAMA SEKOLAH]';
+            const program = document.getElementById('opr-program').value.trim() || '[NAMA PROGRAM]';
+            const tarikh = document.getElementById('opr-tarikh').value.trim() || '[TARIKH]';
+            const masa = document.getElementById('opr-masa').value.trim() || '[MASA]';
+            const tempat = document.getElementById('opr-tempat').value.trim() || '[TEMPAT]';
+            const penganjur = document.getElementById('opr-penganjur').value.trim() || '[PENGANJUR]';
+            const kategori = document.getElementById('opr-kategori').value.trim() || '[KATEGORI]';
+            const objektif = document.getElementById('opr-objektif').value.trim() || 'jana 4 objektif yg sesuai';
+            const aktiviti = document.getElementById('opr-aktiviti').value.trim() || '1. Aktiviti utama program.';
+            const impak = document.getElementById('opr-impak').value.trim() || 'Meningkatkan penglibatan dan keberhasilan murid.';
+            const gambar = document.getElementById('opr-gambar').value;
+            const logo = document.getElementById('opr-logo').value;
+            const tema = document.getElementById('opr-tema').value.trim() || 'MODEREN & PROFESIONAL';
+            const format = document.getElementById('opr-format').value;
+            const bahasa = document.getElementById('opr-bahasa').value;
+            const gunaAset = document.getElementById('opr-guna-aset').checked;
+
+            let prompt = `[NAMA SEKOLAH] = ${sekolah}
+[NAMA PROGRAM] = ${program}
+[TARIKH] = ${tarikh}
+[MASA] = ${masa}
+[TEMPAT] = ${tempat}
+[PENGANJUR] = ${penganjur}
+[KATEGORI] = ${kategori}
+
+[OBJEKTIF]
+${objektif}
+
+[AKTIVITI / PELAKSANAAN]
+${aktiviti}
+
+[IMPAK]
+${impak}
+
+[JUMLAH GAMBAR] = ${gambar}
+
+[LOGO SEKOLAH] = ${logo}
+
+[WARNA TEMA] = ${tema}
+
+[FORMAT] = ${format}
+
+[BAHASA] = ${bahasa}`;
+
+            if (gunaAset) {
+                prompt += `\n\nguna gambar dan logo yang di berikan`;
+            }
+
+            document.getElementById('custom-opr-output').textContent = prompt;
+        }
+
+        function loadPresetToBuilder(presetKey) {
+            const data = OPR_PRESETS[presetKey];
+            if (!data) return;
+
+            document.getElementById('opr-sekolah').value = data.sekolah;
+            document.getElementById('opr-program').value = data.program;
+            document.getElementById('opr-tarikh').value = data.tarikh;
+            document.getElementById('opr-masa').value = data.masa;
+            document.getElementById('opr-tempat').value = data.tempat;
+            document.getElementById('opr-penganjur').value = data.penganjur;
+            document.getElementById('opr-kategori').value = data.kategori;
+            document.getElementById('opr-auto-objektif').checked = data.autoObjektif;
+            document.getElementById('opr-objektif').value = data.objektif;
+            document.getElementById('opr-aktiviti').value = data.aktiviti;
+            document.getElementById('opr-impak').value = data.impak;
+            document.getElementById('opr-gambar').value = data.gambar;
+            document.getElementById('opr-logo').value = data.logo;
+            document.getElementById('opr-tema').value = data.tema;
+            document.getElementById('opr-format').value = data.format;
+            document.getElementById('opr-bahasa').value = data.bahasa;
+            document.getElementById('opr-guna-aset').checked = data.gunaAset;
+
+            toggleAutoObjektif();
+
+            const builderEl = document.getElementById('penjana-opr');
+            if (builderEl) {
+                builderEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        function resetOprBuilder() {
+            loadPresetToBuilder('sukan');
+        }
+
+        function copyTextWithFeedback(text, btn) {
+            if (!text) return;
+            const copyPromise = window.copyTextToClipboard
+                ? window.copyTextToClipboard(text)
+                : navigator.clipboard.writeText(text);
+
+            copyPromise.then(() => {
+                if (!btn) return;
+                const oldHTML = btn.innerHTML;
+                btn.innerHTML = '<i data-lucide="check" class="w-4 h-4"></i> Berjaya Disalin!';
+                if (window.lucide) lucide.createIcons();
+                setTimeout(() => {
+                    btn.innerHTML = oldHTML;
+                    if (window.lucide) lucide.createIcons();
+                }, 2200);
+            }).catch(err => {
+                console.error('Copy failed:', err);
+            });
+        }
+
+        function filterOprCards(category, btn) {
+            document.querySelectorAll('.opr-filter-btn').forEach(b => {
+                b.classList.remove('bg-emerald-500', 'text-slate-950', 'border-emerald-400');
+                b.classList.add('bg-slate-900', 'text-slate-300', 'border-slate-800');
+            });
+            if (btn) {
+                btn.classList.remove('bg-slate-900', 'text-slate-300', 'border-slate-800');
+                btn.classList.add('bg-emerald-500', 'text-slate-950', 'border-emerald-400');
+            }
+
+            document.querySelectorAll('.opr-template-card').forEach(card => {
+                const cardCat = card.getAttribute('data-category');
+                if (category === 'semua' || cardCat === category) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        function openImageModal(imagePath, title) {
+            const modal = document.getElementById('image-modal');
+            const img = document.getElementById('modal-image-src');
+            const titleEl = document.getElementById('modal-image-title');
+            if (!modal || !img || !titleEl) return;
+
+            img.src = imagePath;
+            titleEl.textContent = title;
+            modal.classList.remove('hidden');
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function closeImageModal() {
+            const modal = document.getElementById('image-modal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeImageModal();
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            toggleAutoObjektif();
+        });
+    </script>
+</body>
+
+</html>

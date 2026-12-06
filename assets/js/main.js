@@ -84,6 +84,30 @@ document.addEventListener('DOMContentLoaded', () => {
         initTypewriter(binaSiteTypeElement, binaSitePhrases);
     }
 
+    // 9. Initialize Typewriter (Bina OPR)
+    const oprTypeElement = document.getElementById('typewriter-opr');
+    if (oprTypeElement) {
+        const oprPhrases = [
+            "One Page Report (OPR)",
+            "Poster A4 Profesional",
+            "Laporan Bergambar Pantas",
+            "Bahasa Melayu DBP"
+        ];
+        initTypewriter(oprTypeElement, oprPhrases);
+    }
+
+    // 10. Initialize Typewriter (Bina Kertas Kerja)
+    const kertasKerjaTypeElement = document.getElementById('typewriter-kertas-kerja');
+    if (kertasKerjaTypeElement) {
+        const kertasKerjaPhrases = [
+            "Mod Interaktif ChatGPT",
+            "Grouped Questionnaire A–G",
+            "Eksport Word (.docx)",
+            "Kertas Kerja Sekolah"
+        ];
+        initTypewriter(kertasKerjaTypeElement, kertasKerjaPhrases);
+    }
+
     // 8. Back-to-Top Button Visibility
     const backToTop = document.getElementById('back-to-top');
     if (backToTop) {

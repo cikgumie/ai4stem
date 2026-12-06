@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="ms" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Modul Bina Kertas Kerja AI menggunakan ChatGPT (Mod Interaktif – Grouped Questionnaire A–G) untuk menjana kertas kerja program sekolah lengkap terus ke fail Microsoft Word (.docx).">
+    <title>Modul Bina Kertas Kerja: Mod Interaktif ChatGPT (.docx) | AI4STEM</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Exo & Roboto Mono (Tech Mode) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Exo:wght@300;400;500;600;700;800&family=Roboto+Mono:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    container: {
+                        center: true,
+                        padding: '1.5rem',
+                        screens: {
+                            '2xl': '1440px',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Roboto Mono"', 'monospace'],
+                        display: ['"Exo"', 'sans-serif'],
+                        mono: ['"Roboto Mono"', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            50: 'rgba(16, 185, 129, 0.1)',
+                            100: 'rgba(16, 185, 129, 0.2)',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                        },
+                        accent: {
+                            50: 'rgba(6, 182, 212, 0.1)',
+                            500: '#06b6d4',
+                            600: '#0891b2',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .glass-card {
+            background: rgba(13, 20, 35, 0.72);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .step-tab-btn.active {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(6, 182, 212, 0.2));
+            border-color: rgba(16, 185, 129, 0.6);
+            color: #34d399;
+            box-shadow: 0 0 18px rgba(16, 185, 129, 0.15);
+        }
+    </style>
+</head>
+
+<body class="antialiased selection:bg-emerald-500/30 selection:text-emerald-400 bg-slate-950 text-slate-100 overflow-x-hidden">
+
+    <!-- Navigation (Modular) -->
+    <div id="navbar-placeholder" data-theme="dark" data-accent="brand"></div>
+    <script src="assets/js/nav-component.js"></script>
+
+    <main class="pt-20 overflow-hidden">
+
+        <!-- ═══════════════════════════════════════ -->
+        <!-- Hero Section -->
+        <!-- ═══════════════════════════════════════ -->
+        <header class="relative pt-24 pb-20 lg:pt-32 lg:pb-24 overflow-hidden bg-slate-950 bg-grid-tech">
+            <div class="absolute top-0 right-0 w-[600px] h-[600px] bg-gradient-to-b from-emerald-500/15 via-cyan-500/5 to-transparent rounded-full blur-3xl -z-10 opacity-70 translate-x-1/4 -translate-y-1/4"></div>
+            <div class="absolute bottom-0 left-0 w-[500px] h-[500px] bg-gradient-to-tr from-indigo-500/10 via-cyan-500/5 to-transparent rounded-full blur-3xl -z-10 opacity-50 -translate-x-1/4 translate-y-1/4"></div>
+
+            <div class="container mx-auto px-6 relative z-10">
+                <div class="max-w-4xl mx-auto text-center" data-aos="fade-up">
+                    <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-900/80 border border-emerald-500/30 shadow-md mb-6 glow-border-green">
+                        <span class="flex h-2 w-2 relative">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                        </span>
+                        <span class="text-xs font-bold text-emerald-400 uppercase tracking-widest">Kuasai AI &bull; Pengurusan Program Sekolah</span>
+                    </span>
+
+                    <h1 class="font-display text-4xl md:text-6xl lg:text-7xl font-extrabold text-white leading-[1.12] mb-6 tracking-tight">
+                        Modul Bina Kertas Kerja: <br>
+                        <span id="typewriter-kertas-kerja" class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-cyan-400 to-indigo-400 glow-text-cyan"></span><span class="type-cursor text-emerald-400">|</span>
+                    </h1>
+
+                    <p class="text-base md:text-xl text-slate-300 max-w-3xl mx-auto mb-10 leading-relaxed font-sans">
+                        Bina kertas kerja program sekolah secara sistematik menggunakan <span class="text-emerald-400 font-bold">ChatGPT Mod Interaktif &ndash; Grouped Questionnaire</span>. AI akan menemu bual anda mengikut Kumpulan A hingga G sebelum menjana dokumen lengkap dalam format <span class="text-cyan-400 font-bold">Microsoft Word (.docx)</span>.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row justify-center items-center gap-4 mb-12">
+                        <a href="#master-prompt-utama"
+                            class="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950 font-extrabold rounded-2xl hover:opacity-90 transition shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-2 border border-emerald-400/30 cursor-pointer">
+                            <i data-lucide="terminal" class="w-5 h-5"></i> Salin Master Prompt
+                        </a>
+                        <a href="#simulasi-kumpulan"
+                            class="w-full sm:w-auto px-8 py-4 bg-slate-900/90 text-emerald-400 border border-emerald-500/30 rounded-2xl font-bold hover:bg-slate-800 transition shadow-md flex items-center justify-center gap-2 cursor-pointer">
+                            <i data-lucide="layers" class="w-5 h-5"></i> Simulasi Aliran A&ndash;G
+                        </a>
+                        <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer"
+                            class="w-full sm:w-auto px-6 py-4 bg-slate-900/60 text-slate-200 border border-slate-800 rounded-2xl font-semibold hover:text-cyan-400 hover:border-cyan-500/40 transition flex items-center justify-center gap-2 cursor-pointer">
+                            Buka ChatGPT <i data-lucide="external-link" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+
+                    <!-- Highlight Cards -->
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl mx-auto" data-aos="fade-up" data-aos-delay="150">
+                        <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-4">
+                            <i data-lucide="list-checks" class="w-5 h-5 text-emerald-400 mx-auto mb-2"></i>
+                            <div class="text-sm font-bold text-white font-display">Soal Berkelompok</div>
+                            <div class="text-[11px] text-slate-400">Kumpulan A hingga G</div>
+                        </div>
+                        <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-4">
+                            <i data-lucide="check-square" class="w-5 h-5 text-cyan-400 mx-auto mb-2"></i>
+                            <div class="text-sm font-bold text-white font-display">Pilihan + Teks</div>
+                            <div class="text-[11px] text-slate-400">Boleh Langkau Jawapan</div>
+                        </div>
+                        <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-4">
+                            <i data-lucide="shield-check" class="w-5 h-5 text-amber-400 mx-auto mb-2"></i>
+                            <div class="text-sm font-bold text-white font-display">Semak &amp; Sahkan</div>
+                            <div class="text-[11px] text-slate-400">Ringkasan Penuh Kump. F</div>
+                        </div>
+                        <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-4">
+                            <i data-lucide="file-spreadsheet" class="w-5 h-5 text-indigo-400 mx-auto mb-2"></i>
+                            <div class="text-sm font-bold text-white font-display">Eksport .docx</div>
+                            <div class="text-[11px] text-slate-400">Fail Microsoft Word</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- ═══════════════════════════════════════ -->
+        <!-- Alur Kerja 4 Langkah Menggunakan ChatGPT -->
+        <!-- ═══════════════════════════════════════ -->
+        <section class="py-20 bg-slate-950 border-t border-slate-900">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-14" data-aos="fade-up">
+                    <span class="text-cyan-400 font-bold tracking-widest text-xs uppercase bg-cyan-500/10 border border-cyan-500/20 px-3 py-1 rounded-full">Alur Kerja ChatGPT</span>
+                    <h2 class="text-3xl md:text-4xl font-bold text-white mt-4 font-display">Cara Guna Mod Interaktif Di ChatGPT</h2>
+                    <p class="text-slate-400 mt-3 max-w-2xl mx-auto text-sm md:text-base">
+                        ChatGPT disyorkan untuk tugasan ini kerana ia mampu memproses soal jawab berfasa dan menjana fail Microsoft Word (<code class="text-cyan-400">.docx</code>) sebenar untuk terus dimuat turun.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="glass-card rounded-[2rem] p-7 border border-slate-800/80" data-aos="fade-up">
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+                                <i data-lucide="bot" class="w-6 h-6"></i>
+                            </div>
+                            <span class="text-xs font-bold text-emerald-400 bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/20">Langkah 1</span>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-white mb-2">Buka ChatGPT</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">Layari <span class="text-slate-200 font-semibold">chatgpt.com</span> dan mulakan satu perbualan baharu (*New Chat*) supaya konteks tugasan kekal fokus.</p>
+                    </div>
+
+                    <div class="glass-card rounded-[2rem] p-7 border border-slate-800/80" data-aos="fade-up" data-aos-delay="100">
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-12 h-12 rounded-2xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
+                                <i data-lucide="clipboard-paste" class="w-6 h-6"></i>
+                            </div>
+                            <span class="text-xs font-bold text-cyan-400 bg-cyan-500/10 px-3 py-1 rounded-full border border-cyan-500/20">Langkah 2</span>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-white mb-2">Paste Master Prompt</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">Salin *Master Prompt Mod Interaktif* di bawah dan tampalkan ke dalam ruang sembang ChatGPT, kemudian tekan hantar.</p>
+                    </div>
+
+                    <div class="glass-card rounded-[2rem] p-7 border border-slate-800/80" data-aos="fade-up" data-aos-delay="200">
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400">
+                                <i data-lucide="messages-square" class="w-6 h-6"></i>
+                            </div>
+                            <span class="text-xs font-bold text-amber-400 bg-amber-500/10 px-3 py-1 rounded-full border border-amber-500/20">Langkah 3</span>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-white mb-2">Jawab Kumpulan A&ndash;E</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">Jawab soalan secara berkumpulan mengikut maklumat yang ada. Anda bebas melangkau atau memilih <em>"Belum ditetapkan"</em>.</p>
+                    </div>
+
+                    <div class="glass-card rounded-[2rem] p-7 border border-slate-800/80" data-aos="fade-up" data-aos-delay="300">
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-12 h-12 rounded-2xl bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center text-indigo-400">
+                                <i data-lucide="file-down" class="w-6 h-6"></i>
+                            </div>
+                            <span class="text-xs font-bold text-indigo-400 bg-indigo-500/10 px-3 py-1 rounded-full border border-indigo-500/20">Langkah 4</span>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-white mb-2">Sahkan &amp; Muat Turun .docx</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">Semak ringkasan lengkap pada Kumpulan F, berikan pengesahan, dan muat turun fail Word (<code class="text-indigo-300">.docx</code>) pada Kumpulan G.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════ -->
+        <!-- Master Prompt Utama -->
+        <!-- ═══════════════════════════════════════ -->
+        <section id="master-prompt-utama" class="py-24 bg-slate-950 border-t border-slate-900">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-14" data-aos="fade-up">
+                    <span class="text-emerald-400 font-bold tracking-widest text-xs uppercase bg-emerald-500/10 border border-emerald-500/20 px-3 py-1 rounded-full">Master Prompt Induk</span>
+                    <h2 class="text-3xl md:text-5xl font-bold text-white mt-4 font-display">Master Prompt Mod Interaktif &ndash; Grouped Questionnaire</h2>
+                    <p class="text-slate-400 mt-4 max-w-2xl mx-auto text-sm md:text-base leading-relaxed">
+                        Salin keseluruhan Master Prompt berstruktur di bawah dan tampal terus ke dalam ChatGPT. Anda juga boleh tambah konteks ringkas program di bahagian pengubahsuai pantas jika mahu.
+                    </p>
+                </div>
+
+                <div class="grid lg:grid-cols-12 gap-8 items-start">
+                    <!-- Kotak Master Prompt -->
+                    <div class="lg:col-span-8" data-aos="fade-right">
+                        <div class="glass-card rounded-[2.5rem] p-6 md:p-8 border border-emerald-500/30 bg-gradient-to-br from-slate-950 via-slate-900 to-emerald-950/20 shadow-xl">
+                            <div class="flex flex-wrap items-center justify-between gap-4 mb-6 pb-4 border-b border-slate-800">
+                                <div class="flex items-center gap-3">
+                                    <span class="p-2.5 bg-emerald-500/20 text-emerald-400 rounded-xl border border-emerald-500/30">
+                                        <i data-lucide="terminal" class="w-5 h-5"></i>
+                                    </span>
+                                    <div>
+                                        <span class="text-[10px] font-bold text-emerald-400 uppercase tracking-widest">Templat Rasmi ChatGPT</span>
+                                        <h3 class="text-lg md:text-xl font-bold text-white font-display">Mod Interaktif &ndash; Grouped Questionnaire (.docx)</h3>
+                                    </div>
+                                </div>
+                                <div class="flex flex-wrap gap-2">
+                                    <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer"
+                                        class="px-4 py-2.5 bg-slate-900 text-cyan-400 border border-cyan-500/30 rounded-xl font-bold text-xs hover:bg-cyan-500/10 transition flex items-center gap-1.5 cursor-pointer">
+                                        Buka ChatGPT <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                                    </a>
+                                    <button type="button" onclick="copyTextWithFeedback(document.getElementById('master-prompt-kertas-kerja').innerText, this)"
+                                        class="px-5 py-2.5 bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950 rounded-xl font-extrabold text-xs hover:opacity-90 transition shadow-lg flex items-center gap-2 border border-emerald-400/20 cursor-pointer">
+                                        <i data-lucide="copy" class="w-4 h-4"></i> Salin Master Prompt
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="bg-slate-950 rounded-2xl p-5 md:p-6 border border-slate-800 font-mono text-xs md:text-sm text-emerald-300/95 leading-relaxed max-h-[540px] overflow-y-auto shadow-inner">
+<pre id="master-prompt-kertas-kerja" class="whitespace-pre-wrap font-mono">## MOD INTERAKTIF – GROUPED QUESTIONNAIRE
+
+Anda WAJIB mengumpulkan maklumat kertas kerja melalui beberapa kumpulan soalan (GROUPED QUESTIONNAIRE).
+
+PERATURAN INTERAKSI
+
+1. Bahagikan pengumpulan maklumat kepada beberapa kumpulan mengikut kategori.
+2. Paparkan beberapa soalan berkaitan dalam satu kumpulan secara serentak.
+3. Jangan bertanya satu soalan sahaja bagi setiap pusingan.
+4. Gunakan pilihan jawapan (multiple choice) apabila sesuai.
+5. Sediakan ruangan jawapan bebas untuk maklumat yang memerlukan penerangan.
+6. Benarkan pengguna menjawab sebahagian soalan dan melangkau maklumat yang belum diketahui.
+7. Jangan tanya semula maklumat yang telah diberikan.
+8. Jika pengguna memberikan maklumat tambahan di luar soalan, simpan dan gunakan maklumat tersebut.
+9. Selepas setiap kumpulan dijawab, paparkan kumpulan seterusnya.
+10. Jangan paparkan semua kumpulan soalan serentak.
+
+SUSUNAN KUMPULAN
+
+KUMPULAN A – MAKLUMAT ASAS PROGRAM
+Nama program, bidang, tarikh, masa, tempat dan penganjur.
+
+KUMPULAN B – PERANCANGAN PROGRAM
+Pengenalan, tujuan, matlamat, objektif dan kumpulan sasaran.
+
+KUMPULAN C – JAWATANKUASA
+Jawatankuasa induk, jawatankuasa pelaksana, nama ahli dan perincian tugas.
+
+KUMPULAN D – PELAKSANAAN PROGRAM
+Aktiviti, tentatif, keperluan peralatan, keselamatan dan pengurusan risiko.
+
+KUMPULAN E – ANGGARAN KEWANGAN
+Sumber pendapatan, peruntukan, sumbangan dan perbelanjaan.
+
+KUMPULAN F – PENGESAHAN MAKLUMAT
+Paparkan ringkasan semua maklumat. Benarkan pengguna menyemak, membetulkan atau melengkapkan maklumat.
+
+KUMPULAN G – PENJANAAN DOKUMEN
+Selepas pengguna mengesahkan maklumat, hasilkan kertas kerja lengkap dalam format Microsoft Word (.docx).
+
+PENGGUNAAN PILIHAN JAWAPAN
+
+- Gunakan pilihan jawapan bagi kategori program, kumpulan sasaran, sumber kewangan dan kaedah penilaian.
+- Gunakan ruangan teks bagi nama, tarikh, penerangan, objektif dan maklumat khusus.
+- Sediakan pilihan "Lain-lain" apabila kategori mungkin berbeza.
+- Sediakan pilihan "Belum ditetapkan" apabila maklumat belum tersedia.
+
+PENGURUSAN ALIRAN
+
+Selepas pengguna menghantar satu kumpulan:
+1. Simpan semua jawapan.
+2. Kenal pasti maklumat yang belum lengkap.
+3. Jangan ulang soalan yang telah dijawab.
+4. Teruskan kepada kumpulan berikutnya.
+5. Jika maklumat penting tidak mencukupi, minta penjelasan dalam kumpulan berkaitan.
+
+PENTING:
+Pastikan interaksi ringkas, tersusun dan mudah digunakan. Keutamaan ialah mengurangkan bilangan pusingan soal jawab tanpa mengorbankan kelengkapan maklumat.</pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kolum Kanan: Kenapa Berkesan + Quick Context Append -->
+                    <div class="lg:col-span-4 space-y-6" data-aos="fade-left">
+                        <div class="glass-card rounded-[2rem] p-6 border border-cyan-500/30">
+                            <h3 class="font-display font-bold text-lg text-white mb-4 flex items-center gap-2">
+                                <i data-lucide="zap" class="w-5 h-5 text-cyan-400"></i> Mengapa Mod Ini Pantas?
+                            </h3>
+                            <ul class="space-y-4 text-xs text-slate-300 leading-relaxed">
+                                <li class="flex items-start gap-3">
+                                    <span class="w-6 h-6 rounded-lg bg-emerald-500/15 text-emerald-400 flex items-center justify-center flex-shrink-0 font-bold border border-emerald-500/25">1</span>
+                                    <span><strong class="text-white">Tiada Keletihan Soal Jawab:</strong> Soalan dikelompokkan mengikut 7 fasa logik (A&ndash;G), mengurangkan pusingan chat sehingga 75%.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <span class="w-6 h-6 rounded-lg bg-cyan-500/15 text-cyan-400 flex items-center justify-center flex-shrink-0 font-bold border border-cyan-500/25">2</span>
+                                    <span><strong class="text-white">Mesra Maklumat Belum Pasti:</strong> Guru boleh melangkau atau memilih <em>"Belum ditetapkan"</em> bagi ahli jawatankuasa atau bajet awal.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <span class="w-6 h-6 rounded-lg bg-amber-500/15 text-amber-400 flex items-center justify-center flex-shrink-0 font-bold border border-amber-500/25">3</span>
+                                    <span><strong class="text-white">Sahkan Sebelum Cetak:</strong> Kumpulan F memaparkan ringkasan menyeluruh supaya tiada fakta bercanggah sebelum dokumen dijana.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <span class="w-6 h-6 rounded-lg bg-indigo-500/15 text-indigo-400 flex items-center justify-center flex-shrink-0 font-bold border border-indigo-500/25">4</span>
+                                    <span><strong class="text-white">Terus Jadi Fail .docx:</strong> Kumpulan G memacu ChatGPT menjana fail Microsoft Word sebenar yang boleh dimuat turun.</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Tambah Konteks Awal (Pilihan) -->
+                        <div class="glass-card rounded-[2rem] p-6 border border-slate-800">
+                            <h3 class="font-display font-bold text-base text-white mb-2 flex items-center gap-2">
+                                <i data-lucide="plus-circle" class="w-4 h-4 text-emerald-400"></i> Salin Dengan Konteks Program (Pilihan)
+                            </h3>
+                            <p class="text-[11px] text-slate-400 mb-4">
+                                Ingin jimatkan lagi satu pusingan? Isi tajuk ringkas program anda di bawah untuk disekalikan bersama Master Prompt.
+                            </p>
+                            <input id="quick-program-context" type="text"
+                                placeholder="cth: Hari Sukan Negara anjuran Unit Kokurikulum SMK Seri Damai"
+                                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500 mb-3">
+                            <button type="button" onclick="copyMasterWithContext(this)"
+                                class="w-full py-2.5 px-4 rounded-xl bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500 hover:text-slate-950 font-bold text-xs transition flex items-center justify-center gap-2 cursor-pointer">
+                                <i data-lucide="copy-plus" class="w-4 h-4"></i> Salin Master Prompt + Konteks
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════ -->
+        <!-- Simulasi Interaktif Aliran Kumpulan A - G -->
+        <!-- ═══════════════════════════════════════ -->
+        <section id="simulasi-kumpulan" class="py-24 bg-slate-950 border-t border-slate-900">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12" data-aos="fade-up">
+                    <span class="text-cyan-400 font-bold tracking-widest text-xs uppercase bg-cyan-500/10 border border-cyan-500/20 px-3 py-1 rounded-full">Simulasi Interaktif</span>
+                    <h2 class="text-3xl md:text-5xl font-bold text-white mt-4 font-display">Aliran 7 Kumpulan Soal Jawab (A &ndash; G)</h2>
+                    <p class="text-slate-400 mt-3 max-w-2xl mx-auto text-sm md:text-base">
+                        Klik mana-mana kumpulan di bawah untuk melihat contoh sebenar bagaimana ChatGPT menyoal anda secara berkumpulan sehingga terhasilnya fail Word (<code class="text-cyan-400">.docx</code>).
+                    </p>
+                </div>
+
+                <!-- Stepper Tabs A - G -->
+                <div class="flex flex-wrap justify-center gap-2.5 mb-8" data-aos="fade-up">
+                    <button type="button" onclick="selectGroupStage('A')" id="tab-group-A" class="step-tab-btn active px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-xs font-bold transition cursor-pointer">A &bull; Asas</button>
+                    <button type="button" onclick="selectGroupStage('B')" id="tab-group-B" class="step-tab-btn px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-xs font-bold text-slate-300 hover:text-white transition cursor-pointer">B &bull; Perancangan</button>
+                    <button type="button" onclick="selectGroupStage('C')" id="tab-group-C" class="step-tab-btn px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-xs font-bold text-slate-300 hover:text-white transition cursor-pointer">C &bull; Jawatankuasa</button>
+                    <button type="button" onclick="selectGroupStage('D')" id="tab-group-D" class="step-tab-btn px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-xs font-bold text-slate-300 hover:text-white transition cursor-pointer">D &bull; Pelaksanaan</button>
+                    <button type="button" onclick="selectGroupStage('E')" id="tab-group-E" class="step-tab-btn px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-xs font-bold text-slate-300 hover:text-white transition cursor-pointer">E &bull; Kewangan</button>
+                    <button type="button" onclick="selectGroupStage('F')" id="tab-group-F" class="step-tab-btn px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-xs font-bold text-slate-300 hover:text-white transition cursor-pointer">F &bull; Pengesahan</button>
+                    <button type="button" onclick="selectGroupStage('G')" id="tab-group-G" class="step-tab-btn px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-xs font-bold text-slate-300 hover:text-white transition cursor-pointer">G &bull; Jana .docx</button>
+                </div>
+
+                <!-- Simulator Card -->
+                <div class="max-w-5xl mx-auto glass-card rounded-[2.5rem] border border-slate-800/90 overflow-hidden shadow-2xl" data-aos="fade-up">
+                    <!-- Top Chat Header Bar -->
+                    <div class="px-6 py-4 bg-slate-900/90 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+                                <i data-lucide="bot" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <div id="sim-stage-badge" class="text-[10px] font-bold text-emerald-400 uppercase tracking-widest">Fasa 1 daripada 7</div>
+                                <h3 id="sim-stage-title" class="text-sm md:text-base font-bold text-white font-display">KUMPULAN A – MAKLUMAT ASAS PROGRAM</h3>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button type="button" onclick="prevGroupStage()" class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-xs text-slate-300 hover:text-white hover:border-slate-600 transition cursor-pointer flex items-center gap-1">
+                                <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i> Sebelum
+                            </button>
+                            <button type="button" onclick="nextGroupStage()" class="px-3 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-xs text-emerald-300 hover:bg-emerald-500 hover:text-slate-950 font-bold transition cursor-pointer flex items-center gap-1">
+                                Seterusnya <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Chat Body -->
+                    <div class="p-6 md:p-8 space-y-6 bg-slate-950/70">
+                        <!-- AI Bubble -->
+                        <div class="flex items-start gap-4">
+                            <div class="w-8 h-8 rounded-full bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400 flex-shrink-0 mt-1">
+                                <i data-lucide="sparkles" class="w-4 h-4"></i>
+                            </div>
+                            <div class="flex-1 bg-slate-900/90 border border-slate-800 rounded-2xl rounded-tl-none p-5 text-xs md:text-sm text-slate-200 leading-relaxed">
+                                <div class="text-[10px] font-bold text-emerald-400 uppercase tracking-wider mb-2">Paparan ChatGPT</div>
+                                <div id="sim-ai-content" class="space-y-3"></div>
+                            </div>
+                        </div>
+
+                        <!-- User Reply Bubble -->
+                        <div class="flex items-start gap-4 justify-end">
+                            <div class="max-w-2xl bg-gradient-to-br from-emerald-500/15 to-cyan-500/15 border border-emerald-500/30 rounded-2xl rounded-tr-none p-5 text-xs md:text-sm text-slate-100 leading-relaxed">
+                                <div class="text-[10px] font-bold text-cyan-400 uppercase tracking-wider mb-2">Contoh Jawapan Pantas Guru</div>
+                                <div id="sim-user-reply" class="font-mono text-xs text-cyan-100 whitespace-pre-wrap"></div>
+                            </div>
+                            <div class="w-8 h-8 rounded-full bg-cyan-500/20 border border-cyan-500/40 flex items-center justify-center text-cyan-400 flex-shrink-0 mt-1">
+                                <i data-lucide="user" class="w-4 h-4"></i>
+                            </div>
+                        </div>
+
+                        <!-- System Flow Note -->
+                        <div class="rounded-2xl bg-slate-900/60 border border-slate-800 p-4 flex items-start gap-3">
+                            <i data-lucide="git-branch" class="w-4 h-4 text-amber-400 mt-0.5 flex-shrink-0"></i>
+                            <div class="text-xs text-slate-300 leading-relaxed">
+                                <span class="font-bold text-amber-400">Pengurusan Aliran AI:</span>
+                                <span id="sim-flow-note"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════ -->
+        <!-- Koleksi Variasi & Prompt Pelengkap -->
+        <!-- ═══════════════════════════════════════ -->
+        <section id="variasi-prompt" class="py-24 bg-slate-950 border-t border-slate-900">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-14" data-aos="fade-up">
+                    <span class="text-purple-400 font-bold tracking-widest text-xs uppercase bg-purple-500/10 border border-purple-500/20 px-3 py-1 rounded-full">Variasi &amp; Pelengkap</span>
+                    <h2 class="text-3xl md:text-5xl font-bold text-white mt-4 font-display">4 Prompt Khusus Mengikut Keperluan Sekolah</h2>
+                    <p class="text-slate-400 mt-3 max-w-2xl mx-auto text-sm md:text-base">
+                        Pilih variasi Master Prompt di bawah jika kertas kerja anda melibatkan lawatan berisiko tinggi, bajet PIBG/SUWA, program STEM atau kemasan akhir fail Word.
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Variasi 1 -->
+                    <div class="glass-card rounded-[2.5rem] p-7 border border-slate-800/85 hover:border-emerald-500/35 transition-all flex flex-col" data-aos="fade-up">
+                        <div class="flex items-center justify-between gap-3 mb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-11 h-11 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+                                    <i data-lucide="wallet" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <span class="text-[10px] font-bold text-emerald-400 uppercase tracking-widest">Variasi 1</span>
+                                    <h3 class="text-lg font-bold text-white font-display">Kertas Kerja Program &amp; Kewangan PIBG/SUWA</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="text-xs text-slate-400 mb-4 leading-relaxed">Menekankan pecahan sumber peruntukan sekolah (SUWA, PCG Panitia, PIBG, BKK) dan jadual anggaran perbelanjaan terperinci dalam fail <code class="text-emerald-400">.docx</code>.</p>
+                        <div class="bg-slate-950 rounded-2xl p-4 border border-slate-800 font-mono text-[11px] text-slate-300 max-h-48 overflow-y-auto mb-5">
+<pre id="var-prompt-1" class="whitespace-pre-wrap font-mono">Gunakan MOD INTERAKTIF – GROUPED QUESTIONNAIRE (Kumpulan A hingga G) untuk membina kertas kerja program sekolah Malaysia dengan fokus khas pada perincian kewangan KPM/PIBG.
+
+Peraturan tambahan:
+1. Pada Kumpulan E (Anggaran Kewangan), sediakan pilihan sumber kewangan: [SUWA / PCG Panitia / BKK / Sumbangan PIBG / Tajaan Luar / Belum ditetapkan].
+2. Minta anggaran harga seunit dan kuantiti bagi item lazim (makan minum, hadiah/sijil, bahan aktiviti, banting/banner, saguhati penceramah).
+3. Pada Kumpulan G, hasilkan fail Microsoft Word (.docx) lengkap dengan jadual kewangan seimbang (Pendapatan vs Perbelanjaan) serta blok tandatangan 3 peringkat (Disediakan oleh, Disemak oleh PK, Diluluskan oleh Pengetua/Guru Besar).</pre>
+                        </div>
+                        <button type="button" onclick="copyTextWithFeedback(document.getElementById('var-prompt-1').innerText, this)"
+                            class="mt-auto w-full py-3 rounded-xl bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500 hover:text-slate-950 font-bold text-xs transition flex items-center justify-center gap-2 cursor-pointer">
+                            <i data-lucide="copy" class="w-4 h-4"></i> Salin Prompt Variasi 1
+                        </button>
+                    </div>
+
+                    <!-- Variasi 2 -->
+                    <div class="glass-card rounded-[2.5rem] p-7 border border-slate-800/85 hover:border-cyan-500/35 transition-all flex flex-col" data-aos="fade-up" data-aos-delay="100">
+                        <div class="flex items-center justify-between gap-3 mb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-11 h-11 rounded-2xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
+                                    <i data-lucide="bus" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <span class="text-[10px] font-bold text-cyan-400 uppercase tracking-widest">Variasi 2</span>
+                                    <h3 class="text-lg font-bold text-white font-display">Kertas Kerja Lawatan Sambil Belajar</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="text-xs text-slate-400 mb-4 leading-relaxed">Sesuai untuk permohonan lawatan pendidikan luar sekolah yang memerlukan nisbah guru pengiring, pengangkutan bas dan SOP keselamatan murid.</p>
+                        <div class="bg-slate-950 rounded-2xl p-4 border border-slate-800 font-mono text-[11px] text-slate-300 max-h-48 overflow-y-auto mb-5">
+<pre id="var-prompt-2" class="whitespace-pre-wrap font-mono">Gunakan MOD INTERAKTIF – GROUPED QUESTIONNAIRE (Kumpulan A hingga G) untuk membina kertas kerja Lawatan Sambil Belajar / Rombongan Sekolah.
+
+Peraturan tambahan:
+1. Dalam Kumpulan B &amp; C, kumpulkan bilangan murid, nisbah guru pengiring (cth: 1 guru : 10 murid) dan maklumat ketua rombongan.
+2. Dalam Kumpulan D, masukkan soalan khusus pengangkutan (bas sekolah/sewa), insurans murid, surat kebenaran waris dan prosedur kecemasan sepanjang perjalanan.
+3. Dalam Kumpulan E, nyatakan pecahan bayaran kutipan murid berbanding peruntukan sekolah.
+4. Pada Kumpulan G, jana dokumen Microsoft Word (.docx) lengkap dengan jadual tentatif perjalanan terperinci mengikut waktu dan senarai semak keselamatan.</pre>
+                        </div>
+                        <button type="button" onclick="copyTextWithFeedback(document.getElementById('var-prompt-2').innerText, this)"
+                            class="mt-auto w-full py-3 rounded-xl bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 hover:bg-cyan-500 hover:text-slate-950 font-bold text-xs transition flex items-center justify-center gap-2 cursor-pointer">
+                            <i data-lucide="copy" class="w-4 h-4"></i> Salin Prompt Variasi 2
+                        </button>
+                    </div>
+
+                    <!-- Variasi 3 -->
+                    <div class="glass-card rounded-[2.5rem] p-7 border border-slate-800/85 hover:border-amber-500/35 transition-all flex flex-col" data-aos="fade-up">
+                        <div class="flex items-center justify-between gap-3 mb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-11 h-11 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400">
+                                    <i data-lucide="cpu" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <span class="text-[10px] font-bold text-amber-400 uppercase tracking-widest">Variasi 3</span>
+                                    <h3 class="text-lg font-bold text-white font-display">Projek Inovasi STEM &amp; Pertandingan</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="text-xs text-slate-400 mb-4 leading-relaxed">Dirangka khas untuk projek robotik, karnival STEM, bengkel AI atau penyertaan pertandingan inovasi peringkat daerah dan kebangsaan.</p>
+                        <div class="bg-slate-950 rounded-2xl p-4 border border-slate-800 font-mono text-[11px] text-slate-300 max-h-48 overflow-y-auto mb-5">
+<pre id="var-prompt-3" class="whitespace-pre-wrap font-mono">Gunakan MOD INTERAKTIF – GROUPED QUESTIONNAIRE (Kumpulan A hingga G) untuk membina kertas kerja Projek Inovasi STEM / Pertandingan Pendidikan.
+
+Peraturan tambahan:
+1. Pada Kumpulan B, kaitkan matlamat dan objektif dengan kemahiran abad ke-21 (KBAT, pemikiran komputasional dan literasi STEM/AI).
+2. Pada Kumpulan D, kumpulkan keperluan peralatan teknikal (kit robotik, komputer riba, sambungan internet, bahan prototaip), jadual bimbingan dan keselamatan makmal.
+3. Sediakan pilihan kaedah penilaian impak: [Pra &amp; Pasca Ujian / Borang Soal Selidik / Rubrik Juri / Pemerhatian Guru / Belum ditetapkan].
+4. Pada Kumpulan G, hasilkan fail Microsoft Word (.docx) dalam Bahasa Melayu formal (DBP) yang kemas dan sedia dikemukakan kepada pentadbir sekolah atau PPD.</pre>
+                        </div>
+                        <button type="button" onclick="copyTextWithFeedback(document.getElementById('var-prompt-3').innerText, this)"
+                            class="mt-auto w-full py-3 rounded-xl bg-amber-500/15 text-amber-300 border border-amber-500/30 hover:bg-amber-500 hover:text-slate-950 font-bold text-xs transition flex items-center justify-center gap-2 cursor-pointer">
+                            <i data-lucide="copy" class="w-4 h-4"></i> Salin Prompt Variasi 3
+                        </button>
+                    </div>
+
+                    <!-- Variasi 4 -->
+                    <div class="glass-card rounded-[2.5rem] p-7 border border-slate-800/85 hover:border-indigo-500/35 transition-all flex flex-col" data-aos="fade-up" data-aos-delay="100">
+                        <div class="flex items-center justify-between gap-3 mb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-11 h-11 rounded-2xl bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center text-indigo-400">
+                                    <i data-lucide="file-cog" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <span class="text-[10px] font-bold text-indigo-400 uppercase tracking-widest">Prompt Susulan</span>
+                                    <h3 class="text-lg font-bold text-white font-display">Kemaskan Format Word (.docx)</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="text-xs text-slate-400 mb-4 leading-relaxed">Gunakan prompt ini selepas Kumpulan G jika anda mahu ChatGPT menambah muka hadapan rasmi, margin, fon standard dan blok tandatangan dalam fail <code class="text-indigo-400">.docx</code>.</p>
+                        <div class="bg-slate-950 rounded-2xl p-4 border border-slate-800 font-mono text-[11px] text-slate-300 max-h-48 overflow-y-auto mb-5">
+<pre id="var-prompt-4" class="whitespace-pre-wrap font-mono">Sila kemas kini fail Microsoft Word (.docx) kertas kerja di atas dengan format rasmi sekolah Malaysia:
+1. Tambah muka hadapan (Cover Page) yang bersih dengan ruang logo sekolah, tajuk kertas kerja, tarikh, tempat dan nama penganjur.
+2. Gunakan fon Arial saiz 11pt (atau Times New Roman 12pt), jarak baris 1.15, penjajaran justify untuk perenggan dan nombor muka surat di bahagian bawah kanan.
+3. Pastikan jadual Jawatankuasa, Tentatif dan Anggaran Kewangan mempunyai sempadan kemas serta baris tajuk berwarna lembut yang mudah dibaca apabila dicetak hitam-putih.
+4. Gantikan sebarang butiran "Belum ditetapkan" kepada ruang kosong [ _____________ ] dan tambah blok tandatangan: Disediakan oleh, Disemak oleh, dan Diluluskan oleh di halaman terakhir. Berikan pautan muat turun .docx baharu.</pre>
+                        </div>
+                        <button type="button" onclick="copyTextWithFeedback(document.getElementById('var-prompt-4').innerText, this)"
+                            class="mt-auto w-full py-3 rounded-xl bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 hover:bg-indigo-500 hover:text-slate-950 font-bold text-xs transition flex items-center justify-center gap-2 cursor-pointer">
+                            <i data-lucide="copy" class="w-4 h-4"></i> Salin Prompt Susulan
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════ -->
+        <!-- Tip Pakar & Kitaran Dokumentasi Lengkap -->
+        <!-- ═══════════════════════════════════════ -->
+        <section class="py-20 bg-slate-950 border-t border-slate-900">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12" data-aos="fade-up">
+                    <span class="text-emerald-400 font-bold tracking-widest text-xs uppercase bg-emerald-500/10 border border-emerald-500/20 px-3 py-1 rounded-full">Tip Praktikal</span>
+                    <h2 class="text-2xl md:text-4xl font-bold text-white mt-4 font-display">Petua Lancar Penjanaan .docx di ChatGPT</h2>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="glass-card p-6 rounded-3xl border border-slate-800" data-aos="fade-up">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center mb-4 border border-emerald-500/25">
+                            <i data-lucide="file-check" class="w-5 h-5"></i>
+                        </div>
+                        <h4 class="font-bold text-white font-display mb-2">Jika Tiada Pautan .docx</h4>
+                        <p class="text-xs text-slate-400 leading-relaxed">Jika ChatGPT hanya memaparkan teks biasa pada Kumpulan G, balas: <em>"Jana dokumen ini sebagai fail .docx boleh muat turun menggunakan Python."</em></p>
+                    </div>
+
+                    <div class="glass-card p-6 rounded-3xl border border-slate-800" data-aos="fade-up" data-aos-delay="100">
+                        <div class="w-10 h-10 rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center mb-4 border border-cyan-500/25">
+                            <i data-lucide="message-square-plus" class="w-5 h-5"></i>
+                        </div>
+                        <h4 class="font-bold text-white font-display mb-2">Tampal Nota Kasar WhatsApp</h4>
+                        <p class="text-xs text-slate-400 leading-relaxed">Peraturan #8 membolehkan anda menampal nota mesyuarat atau mesej AJK terus dalam jawapan — ChatGPT akan menyusunnya tanpa menyoal semula.</p>
+                    </div>
+
+                    <div class="glass-card p-6 rounded-3xl border border-slate-800" data-aos="fade-up" data-aos-delay="200">
+                        <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center mb-4 border border-amber-500/25">
+                            <i data-lucide="skip-forward" class="w-5 h-5"></i>
+                        </div>
+                        <h4 class="font-bold text-white font-display mb-2">Langkau Tanpa Risau</h4>
+                        <p class="text-xs text-slate-400 leading-relaxed">Belum ada senarai lengkap AJK atau sebut harga rasmi? Taip sahaja <em>"Langkau"</em> atau pilih <em>"Belum ditetapkan"</em> dan kemas kini dalam Word nanti.</p>
+                    </div>
+
+                    <div class="glass-card p-6 rounded-3xl border border-slate-800" data-aos="fade-up" data-aos-delay="300">
+                        <div class="w-10 h-10 rounded-xl bg-purple-500/15 text-purple-400 flex items-center justify-center mb-4 border border-purple-500/25">
+                            <i data-lucide="repeat" class="w-5 h-5"></i>
+                        </div>
+                        <h4 class="font-bold text-white font-display mb-2">Sambung Ke Modul OPR</h4>
+                        <p class="text-xs text-slate-400 leading-relaxed">Selepas program tamat, gunakan objektif dan aktiviti daripada kertas kerja ini di <a href="bina_opr.html" class="text-emerald-400 underline hover:text-cyan-400">Modul Bina OPR</a> untuk hasilkan laporan bergambar A4.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 border-t border-slate-900 py-10">
+        <div class="container mx-auto px-6 text-center">
+            <div class="flex flex-wrap justify-center gap-4 mb-4 text-sm font-semibold">
+                <a href="index.html" class="text-slate-400 hover:text-cyan-400 transition cursor-pointer">Laman Utama</a>
+                <a href="generatif_ai.html" class="text-slate-400 hover:text-cyan-400 transition cursor-pointer">Generatif AI</a>
+                <a href="visual_ai.html" class="text-slate-400 hover:text-cyan-400 transition cursor-pointer">Visual AI</a>
+                <a href="gamifikasi_ai.html" class="text-slate-400 hover:text-cyan-400 transition cursor-pointer">Gamifikasi AI</a>
+                <a href="video_ai.html" class="text-slate-400 hover:text-cyan-400 transition cursor-pointer">Video AI</a>
+                <a href="bina_opr.html" class="text-slate-400 hover:text-cyan-400 transition cursor-pointer">Bina OPR</a>
+                <a href="bina_kertas_kerja.html" class="text-emerald-400 hover:text-cyan-400 transition cursor-pointer font-bold">Bina Kertas Kerja</a>
+                <a href="bina_site.html" class="text-slate-400 hover:text-cyan-400 transition cursor-pointer">Bina Google Site</a>
+            </div>
+            <p class="text-slate-500 text-sm font-medium">&copy; 2026 AI4STEM Hub. Modul Bina Kertas Kerja AI.</p>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})"
+        class="fixed bottom-6 right-6 w-12 h-12 bg-emerald-500 text-slate-950 rounded-full shadow-lg opacity-0 translate-y-4 pointer-events-none transition-all duration-300 z-50 flex items-center justify-center hover:bg-emerald-400 border border-emerald-400/20 shadow-glow-green cursor-pointer"
+        aria-label="Kembali ke atas">
+        <i data-lucide="arrow-up" class="w-5 h-5 text-slate-950"></i>
+    </button>
+
+    <!-- Vendor Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Custom Scripts -->
+    <script src="assets/js/main.js"></script>
+
+    <script>
+        const GROUP_STAGES = ['A', 'B', 'C', 'D', 'E', 'F', 'G'];
+        let currentStageIndex = 0;
+
+        const GROUP_SIM_DATA = {
+            A: {
+                badge: 'Fasa 1 daripada 7',
+                title: 'KUMPULAN A – MAKLUMAT ASAS PROGRAM',
+                aiHtml: `
+                    <p class="font-bold text-white">Baik, mari kita mulakan dengan KUMPULAN A – MAKLUMAT ASAS PROGRAM. Sila jawab mana yang telah tersedia (anda boleh langkau atau pilih "Belum ditetapkan"):</p>
+                    <ol class="list-decimal pl-5 space-y-2 text-slate-300">
+                        <li><strong>Nama Program:</strong> (Taip jawapan teks bebas)</li>
+                        <li><strong>Bidang / Kategori Program:</strong><br>
+                            <span class="inline-block mt-1 text-[11px] bg-slate-950 px-2.5 py-1 rounded-lg border border-slate-800 text-cyan-300">[A] Kurikulum &amp; STEM &nbsp;|&nbsp; [B] Kokurikulum &nbsp;|&nbsp; [C] Hal Ehwal Murid &nbsp;|&nbsp; [D] Lain-lain (nyatakan)</span>
+                        </li>
+                        <li><strong>Tarikh &amp; Masa Cadangan:</strong> (Teks bebas atau taip "Belum ditetapkan")</li>
+                        <li><strong>Tempat &amp; Penganjur:</strong> (Teks bebas)</li>
+                    </ol>`,
+                userReply: `1. Karnival STEM & Inovasi Digital\n2. A (Kurikulum & STEM)\n3. 14 Mei 2026, 8.00 pagi - 4.00 petang\n4. Dewan Bestari, anjuran Panitia Sains & RBT SMK Taman Ilmu`,
+                flowNote: 'Semua jawapan Kumpulan A disimpan. Tiada maklumat asas yang tertinggal, sistem terus melangkah ke Kumpulan B tanpa mengulang soalan.'
+            },
+            B: {
+                badge: 'Fasa 2 daripada 7',
+                title: 'KUMPULAN B – PERANCANGAN PROGRAM',
+                aiHtml: `
+                    <p class="font-bold text-white">Terima kasih! Maklumat asas telah direkodkan. Seterusnya, KUMPULAN B – PERANCANGAN PROGRAM:</p>
+                    <ol class="list-decimal pl-5 space-y-2 text-slate-300">
+                        <li><strong>Pengenalan / Latar Belakang &amp; Tujuan:</strong> (Berikan poin ringkas atau taip "Cadangkan untuk saya")</li>
+                        <li><strong>Objektif Program:</strong> (Nyatakan 3–4 objektif utama atau minta AI cadangkan mengikut bidang STEM)</li>
+                        <li><strong>Kumpulan Sasaran:</strong><br>
+                            <span class="inline-block mt-1 text-[11px] bg-slate-950 px-2.5 py-1 rounded-lg border border-slate-800 text-cyan-300">[A] Semua Murid &nbsp;|&nbsp; [B] Murid Tingkatan/Tahun Tertentu &nbsp;|&nbsp; [C] Guru &amp; Staf &nbsp;|&nbsp; [D] Lain-lain</span>
+                        </li>
+                        <li><strong>Kaedah Penilaian Impak:</strong><br>
+                            <span class="inline-block mt-1 text-[11px] bg-slate-950 px-2.5 py-1 rounded-lg border border-slate-800 text-cyan-300">[A] Soal Selidik &nbsp;|&nbsp; [B] Rubrik Pertandingan &nbsp;|&nbsp; [C] Laporan Kehadiran &amp; OPR &nbsp;|&nbsp; [D] Belum ditetapkan</span>
+                        </li>
+                    </ol>`,
+                userReply: `1 & 2. Cadangkan pengenalan dan 4 objektif berfokuskan KBAT dan AI.\n3. B - Semua murid Tingkatan 1 hingga 4 (anggaran 450 orang).\n4. B dan C (Rubrik pertandingan serta laporan kehadiran & OPR).`,
+                flowNote: 'AI menjana draf pengenalan dan 4 objektif sejajar dengan Karnival STEM, menyimpan sasaran 450 murid, dan bergerak ke Kumpulan C.'
+            },
+            C: {
+                badge: 'Fasa 3 daripada 7',
+                title: 'KUMPULAN C – JAWATANKUASA',
+                aiHtml: `
+                    <p class="font-bold text-white">Seterusnya, KUMPULAN C – JAWATANKUASA PROGRAM:</p>
+                    <ol class="list-decimal pl-5 space-y-2 text-slate-300">
+                        <li><strong>Jawatankuasa Induk (Penaung / Penasihat / Pengerusi):</strong> (Taip nama atau pilih "Guna jawatan standard sekolah sahaja")</li>
+                        <li><strong>Penyelaras / Setiausaha / Bendahari:</strong> (Taip nama atau "Belum ditetapkan")</li>
+                        <li><strong>Senarai Jawatankuasa Pelaksana &amp; Perincian Tugas:</strong><br>
+                            <span class="inline-block mt-1 text-[11px] bg-slate-950 px-2.5 py-1 rounded-lg border border-slate-800 text-cyan-300">[A] Guna senarai AJK standard + perincian tugas automatik &nbsp;|&nbsp; [B] Saya beri senarai nama sendiri &nbsp;|&nbsp; [C] Belum ditetapkan</span>
+                        </li>
+                    </ol>`,
+                userReply: `1. Guna jawatan standard (Pengetua, PK Pentadbiran, GKMP Sains).\n2. Penyelaras: Cikgu Ahmad; Setiausaha: Belum ditetapkan.\n3. A - Cadangkan perincian tugas AJK Pendaftaran, Teknikal, Hadiah, Dokumentasi & Keselamatan.`,
+                flowNote: 'Maklumat nama yang ada disimpan, bahagian "Belum ditetapkan" ditanda untuk semakan akhir tanpa menyekat aliran ke Kumpulan D.'
+            },
+            D: {
+                badge: 'Fasa 4 daripada 7',
+                title: 'KUMPULAN D – PELAKSANAAN PROGRAM',
+                aiHtml: `
+                    <p class="font-bold text-white">Sekarang kita ke KUMPULAN D – PELAKSANAAN PROGRAM:</p>
+                    <ol class="list-decimal pl-5 space-y-2 text-slate-300">
+                        <li><strong>Senarai Aktiviti Utama &amp; Tentatif Masa:</strong> (Berikan poin ringkas aktiviti dari 8.00 pagi hingga 4.00 petang)</li>
+                        <li><strong>Keperluan Peralatan &amp; Logistik:</strong> (Contoh: PA sistem, kanopi, meja pameran, kit robotik atau "Cadangkan")</li>
+                        <li><strong>Aspek Keselamatan &amp; Pengurusan Risiko:</strong><br>
+                            <span class="inline-block mt-1 text-[11px] bg-slate-950 px-2.5 py-1 rounded-lg border border-slate-800 text-cyan-300">[A] Cadangkan pelan mitigasi risiko standard dewan &amp; padang &nbsp;|&nbsp; [B] Nyatakan risiko khusus &nbsp;|&nbsp; [C] Belum ditetapkan</span>
+                        </li>
+                    </ol>`,
+                userReply: `1. Pameran projek AI & STEM, Bengkel Micro:bit, Pertandingan Kereta Solar & Roket Air (padang), Majlis Penutup.\n2. PA sistem dewan, 10 meja pameran, kit Micro:bit, pelancar roket air.\n3. A (tambahan risiko cuaca hujan untuk acara roket air di padang).`,
+                flowNote: 'AI menangkap maklumat tambahan luar soalan (risiko cuaca hujan untuk roket air) mengikut Peraturan #8 dan terus ke Kumpulan E.'
+            },
+            E: {
+                badge: 'Fasa 5 daripada 7',
+                title: 'KUMPULAN E – ANGGARAN KEWANGAN',
+                aiHtml: `
+                    <p class="font-bold text-white">Hampir siap! Ini KUMPULAN E – ANGGARAN KEWANGAN:</p>
+                    <ol class="list-decimal pl-5 space-y-2 text-slate-300">
+                        <li><strong>Sumber Pendapatan / Peruntukan:</strong><br>
+                            <span class="inline-block mt-1 text-[11px] bg-slate-950 px-2.5 py-1 rounded-lg border border-slate-800 text-cyan-300">[A] Peruntukan Panitia / PCG &nbsp;|&nbsp; [B] SUWA / Kokurikulum &nbsp;|&nbsp; [C] Sumbangan PIBG / Tajaan &nbsp;|&nbsp; [D] Belum ditetapkan</span>
+                        </li>
+                        <li><strong>Senarai Anggaran Perbelanjaan (Item, Kuantiti &amp; Kos):</strong> (Nyatakan jumlah bajet atau senarai item utama)</li>
+                    </ol>`,
+                userReply: `1. A dan C (Peruntukan PCG Sains RM800 + Sumbangan PIBG RM700).\n2. Hadiah & trofi RM500, Sijil & Banting RM200, Bahan kit & roket RM450, Jamuan tetamu & AJK RM350.`,
+                flowNote: 'AI mengira jumlah pendapatan (RM1,500.00) dan perbelanjaan (RM1,500.00) secara tepat sebelum masuk ke Kumpulan F untuk pengesahan.'
+            },
+            F: {
+                badge: 'Fasa 6 daripada 7',
+                title: 'KUMPULAN F – PENGESAHAN MAKLUMAT',
+                aiHtml: `
+                    <p class="font-bold text-white">Berikut ialah RINGKASAN LENGKAP semua maklumat kertas kerja anda untuk semakan:</p>
+                    <div class="bg-slate-950 border border-slate-800 rounded-xl p-3.5 text-xs space-y-1.5 text-slate-300">
+                        <div><strong class="text-emerald-400">Program:</strong> Karnival STEM &amp; Inovasi Digital (14 Mei 2026, Dewan Bestari)</div>
+                        <div><strong class="text-emerald-400">Sasaran:</strong> 450 murid Tingkatan 1&ndash;4 &bull; <strong class="text-emerald-400">Penilaian:</strong> Rubrik &amp; OPR</div>
+                        <div><strong class="text-emerald-400">Jawatankuasa:</strong> Penyelaras Cikgu Ahmad, Setiausaha [Belum ditetapkan], 5 AJK Pelaksana</div>
+                        <div><strong class="text-emerald-400">Pelaksanaan:</strong> 4 aktiviti utama + Pelan risiko cuaca hujan untuk roket air</div>
+                        <div><strong class="text-emerald-400">Kewangan:</strong> Seimbang RM1,500.00 (PCG Sains + PIBG)</div>
+                    </div>
+                    <p class="text-amber-300 text-xs font-semibold">Sila sahkan jika semua maklumat tepat, atau beritahu bahagian mana yang perlu dibetulkan sebelum saya menjana fail Word (.docx).</p>`,
+                userReply: `Semua tepat! Tukar Setiausaha kepada Cikgu Nurul Huda, kemudian teruskan jana fail Microsoft Word (.docx).`,
+                flowNote: 'Maklumat akhir dikemas kini (Setiausaha: Cikgu Nurul Huda). Pengesahan diterima — sistem memasuki fasa terakhir Kumpulan G.'
+            },
+            G: {
+                badge: 'Fasa 7 daripada 7',
+                title: 'KUMPULAN G – PENJANAAN DOKUMEN (.DOCX)',
+                aiHtml: `
+                    <p class="font-bold text-white">Kertas kerja lengkap anda telah berjaya dijana dalam format Microsoft Word (.docx):</p>
+                    <div class="bg-slate-950 border border-emerald-500/40 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-xl bg-blue-500/20 border border-blue-500/30 flex items-center justify-center text-blue-400">
+                                <i data-lucide="file-text" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs font-bold text-white">Kertas_Kerja_Karnival_STEM_2026.docx</div>
+                                <div class="text-[11px] text-slate-400">10 Bahagian Lengkap &bull; Jadual Kewangan &amp; Tentatif &bull; Blok Tandatangan</div>
+                            </div>
+                        </div>
+                        <span class="px-3.5 py-2 rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[11px] font-bold flex items-center gap-1.5">
+                            <i data-lucide="download" class="w-3.5 h-3.5"></i> Sedia Muat Turun di ChatGPT
+                        </span>
+                    </div>
+                    <div class="text-[11px] text-slate-400">
+                        Kandungan dokumen: Muka Hadapan, 1.0 Pengenalan, 2.0 Tujuan &amp; Matlamat, 3.0 Objektif, 4.0 Kumpulan Sasaran, 5.0 Jawatankuasa Induk &amp; Pelaksana, 6.0 Tentatif &amp; Aktiviti, 7.0 Pengurusan Risiko, 8.0 Anggaran Kewangan, 9.0 Kaedah Penilaian, 10.0 Penutup &amp; Tandatangan.
+                    </div>`,
+                userReply: `Terima kasih! Fail .docx sangat kemas dan terus sedia untuk semakan PK dan Pengetua.`,
+                flowNote: 'Kitaran Kumpulan A hingga G selesai dalam 7 pusingan ringkas sahaja.'
+            }
+        };
+
+        function selectGroupStage(stageKey) {
+            const idx = GROUP_STAGES.indexOf(stageKey);
+            if (idx === -1) return;
+            currentStageIndex = idx;
+
+            GROUP_STAGES.forEach(k => {
+                const btn = document.getElementById('tab-group-' + k);
+                if (!btn) return;
+                if (k === stageKey) {
+                    btn.classList.add('active');
+                    btn.classList.remove('text-slate-300');
+                } else {
+                    btn.classList.remove('active');
+                    btn.classList.add('text-slate-300');
+                }
+            });
+
+            const data = GROUP_SIM_DATA[stageKey];
+            document.getElementById('sim-stage-badge').textContent = data.badge;
+            document.getElementById('sim-stage-title').textContent = data.title;
+            document.getElementById('sim-ai-content').innerHTML = data.aiHtml;
+            document.getElementById('sim-user-reply').textContent = data.userReply;
+            document.getElementById('sim-flow-note').textContent = data.flowNote;
+
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function nextGroupStage() {
+            const nextIdx = (currentStageIndex + 1) % GROUP_STAGES.length;
+            selectGroupStage(GROUP_STAGES[nextIdx]);
+        }
+
+        function prevGroupStage() {
+            const prevIdx = (currentStageIndex - 1 + GROUP_STAGES.length) % GROUP_STAGES.length;
+            selectGroupStage(GROUP_STAGES[prevIdx]);
+        }
+
+        function copyMasterWithContext(btn) {
+            const basePrompt = document.getElementById('master-prompt-kertas-kerja').innerText;
+            const ctx = document.getElementById('quick-program-context').value.trim();
+            const finalText = ctx
+                ? `${basePrompt}\n\nMAKLUMAT AWAL PROGRAM PENGGUNA:\n${ctx}\n(Sila simpan maklumat di atas dan terus mulakan dengan KUMPULAN A tanpa mengulang maklumat yang sudah diberi.)`
+                : basePrompt;
+            copyTextWithFeedback(finalText, btn);
+        }
+
+        function copyTextWithFeedback(text, btn) {
+            if (!text) return;
+            const copyPromise = window.copyTextToClipboard
+                ? window.copyTextToClipboard(text)
+                : navigator.clipboard.writeText(text);
+
+            copyPromise.then(() => {
+                if (!btn) return;
+                const oldHTML = btn.innerHTML;
+                btn.innerHTML = '<i data-lucide="check" class="w-4 h-4"></i> Berjaya Disalin!';
+                if (window.lucide) lucide.createIcons();
+                setTimeout(() => {
+                    btn.innerHTML = oldHTML;
+                    if (window.lucide) lucide.createIcons();
+                }, 2200);
+            }).catch(err => {
+                console.error('Copy failed:', err);
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            selectGroupStage('A');
+        });
+    </script>
+</body>
+
+</html>
